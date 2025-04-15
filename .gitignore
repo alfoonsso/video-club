@@ -1,0 +1,85 @@
+# Archivos de configuración que puedan contener credenciales
+/config/config.php
+.env
+
+# Claves de API y credenciales de servicios
+/config/stripe_keys.php
+/config/api_keys.php
+stripe_config.php
+*stripe*.php
+# Si tienes un archivo específico con las claves de Stripe, añádelo aquí
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas y archivos generados por IDEs/editores
+.idea/
+.vscode/
+*.swp
+*.swo
+*.sublime*
+.project
+.settings/
+.classpath
+.buildpath
+nbproject/
+
+# Dependencias
+/vendor/
+/node_modules/
+
+# Archivos de caché y logs
+/logs/
+/cache/
+*.log
+error_log
+access_log
+
+# Archivos temporales
+/tmp/
+*.tmp
+*.bak
+*.temp
+
+# Archivos de subida de usuarios (imágenes, etc.)
+# Comenta esta línea si quieres incluir las imágenes de ejemplo
+/assets/img/uploads/
+
+# Archivos compilados
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+
+# Archivos de base de datos
+*.sql
+*.sqlite
+*.db
+# Descomenta la línea anterior si quieres incluir los scripts SQL de estructura
+
+# Archivos de configuración local
+/config/*.local.php
+
+# Archivos de sesión PHP
+/sessions/
+sess_*
+
+# Archivos de configuración específicos que no quieres compartir
+# Añade aquí cualquier archivo con credenciales o configuraciones sensibles
+
+# Archivos comprimidos
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
+
+# Documentación privada
+/docs/private/ 
