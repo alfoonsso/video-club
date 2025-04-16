@@ -1,0 +1,180 @@
+.volver {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 2rem;
+    color: var(--secundario);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.volver i {
+    margin-right: 0.5rem;
+}
+
+.volver:hover {
+    color: var(--acento);
+}
+
+.pelicula-contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-bottom: 4rem;
+}
+
+@media (min-width: 768px) {
+    .pelicula-contenedor {
+        grid-template-columns: 35% 1fr;
+    }
+}
+
+.pelicula-imagen {
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 2px 8px var(--sombra);
+    aspect-ratio: 2/3; /* Proporción estándar de un póster de película */
+}
+
+.pelicula-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pelicula-titulo {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.pelicula-meta {
+    margin-bottom: 2rem;
+}
+
+.pelicula-meta p {
+    margin-bottom: 0.8rem;
+    font-size: 1.6rem;
+}
+
+.pelicula-meta span {
+    font-weight: 600;
+    color: var(--secundario);
+}
+
+.pelicula-precio-contenedor {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.pelicula-precio {
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--acento);
+}
+
+.disponibilidad {
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: var(--border-radius);
+}
+
+.en-stock {
+    background-color: rgba(46, 204, 113, 0.1);
+    color: var(--exito);
+}
+
+.sin-stock {
+    background-color: rgba(231, 76, 60, 0.1);
+    color: var(--error);
+}
+
+.pelicula-descripcion {
+    margin-bottom: 2.5rem;
+}
+
+.pelicula-descripcion h3 {
+    margin-bottom: 1rem;
+    font-size: 1.8rem;
+}
+
+.pelicula-valoracion {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+.valoracion-promedio {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.valoracion-promedio .valor {
+    font-size: 2.2rem;
+    font-weight: 700;
+}
+
+.valoracion-promedio .estrellas {
+    color: #FFB900;
+}
+
+.num-valoraciones {
+    color: var(--gris);
+    font-size: 1.4rem;
+}
+
+.valoracion-form-container {
+    margin: 4rem 0;
+}
+
+.valoracion-form-container h2 {
+    margin-bottom: 2rem;
+}
+
+.valoracion-form {
+    background-color: var(--fondo);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px var(--sombra);
+}
+
+.ya-valorado {
+    background-color: var(--fondo);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    font-style: italic;
+    color: var(--gris);
+}
+
+.rating-select {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating-select input {
+    display: none;
+}
+
+.rating-select label {
+    cursor: pointer;
+    font-size: 2rem;
+    color: #ddd;
+    padding: 0 0.2rem;
+}
+
+.rating-select label:hover,
+.rating-select label:hover ~ label,
+.rating-select input:checked ~ label {
+    color: #FFB900;
+}
+
+.valoraciones h2 {
+    margin-bottom: 2rem;
+}
+
+.valoracion-comentario {
+    margin-top: 1rem;
+}

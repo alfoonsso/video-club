@@ -157,33 +157,9 @@ $conexion->close();
                 if (!empty($titulo)) $params[] = "titulo=" . urlencode($titulo);
                 if (!empty($genero)) $params[] = "genero=" . urlencode($genero);
                 if (!empty($director)) $params[] = "director=" . urlencode($director);
-                $url_params = !empty($params) ? '&' . implode('&', $params) : '';
+
+                echo generarPaginacion($pagina_actual, $total_paginas, $params);
                 ?>
-                
-                <?php if ($pagina_actual > 1): ?>
-                    <a href="catalogo.php?pagina=1<?php echo $url_params; ?>" class="btn-pagina">
-                        <i class="fas fa-angle-double-left"></i>
-                    </a>
-                    <a href="catalogo.php?pagina=<?php echo $pagina_actual - 1; ?><?php echo $url_params; ?>" class="btn-pagina">
-                        <i class="fas fa-angle-left"></i>
-                    </a>
-                <?php endif; ?>
-                
-                <?php for ($i = max(1, $pagina_actual - 2); $i <= min($total_paginas, $pagina_actual + 2); $i++): ?>
-                    <a href="catalogo.php?pagina=<?php echo $i; ?><?php echo $url_params; ?>" 
-                       class="btn-pagina <?php echo $i === $pagina_actual ? 'activa' : ''; ?>">
-                        <?php echo $i; ?>
-                    </a>
-                <?php endfor; ?>
-                
-                <?php if ($pagina_actual < $total_paginas): ?>
-                    <a href="catalogo.php?pagina=<?php echo $pagina_actual + 1; ?><?php echo $url_params; ?>" class="btn-pagina">
-                        <i class="fas fa-angle-right"></i>
-                    </a>
-                    <a href="catalogo.php?pagina=<?php echo $total_paginas; ?><?php echo $url_params; ?>" class="btn-pagina">
-                        <i class="fas fa-angle-double-right"></i>
-                    </a>
-                <?php endif; ?>
             </div>
         <?php endif; ?>
 
@@ -230,33 +206,9 @@ $conexion->close();
                     if (!empty($titulo)) $params[] = "titulo=" . urlencode($titulo);
                     if (!empty($genero)) $params[] = "genero=" . urlencode($genero);
                     if (!empty($director)) $params[] = "director=" . urlencode($director);
-                    $url_params = !empty($params) ? '&' . implode('&', $params) : '';
+
+                    echo generarPaginacion($pagina_actual, $total_paginas, $params);
                     ?>
-                    
-                    <?php if ($pagina_actual > 1): ?>
-                        <a href="catalogo.php?pagina=1<?php echo $url_params; ?>" class="btn-pagina">
-                            <i class="fas fa-angle-double-left"></i>
-                        </a>
-                        <a href="catalogo.php?pagina=<?php echo $pagina_actual - 1; ?><?php echo $url_params; ?>" class="btn-pagina">
-                            <i class="fas fa-angle-left"></i>
-                        </a>
-                    <?php endif; ?>
-                    
-                    <?php for ($i = max(1, $pagina_actual - 2); $i <= min($total_paginas, $pagina_actual + 2); $i++): ?>
-                        <a href="catalogo.php?pagina=<?php echo $i; ?><?php echo $url_params; ?>" 
-                           class="btn-pagina <?php echo $i === $pagina_actual ? 'activa' : ''; ?>">
-                            <?php echo $i; ?>
-                        </a>
-                    <?php endfor; ?>
-                    
-                    <?php if ($pagina_actual < $total_paginas): ?>
-                        <a href="catalogo.php?pagina=<?php echo $pagina_actual + 1; ?><?php echo $url_params; ?>" class="btn-pagina">
-                            <i class="fas fa-angle-right"></i>
-                        </a>
-                        <a href="catalogo.php?pagina=<?php echo $total_paginas; ?><?php echo $url_params; ?>" class="btn-pagina">
-                            <i class="fas fa-angle-double-right"></i>
-                        </a>
-                    <?php endif; ?>
                 </div>
             <?php endif; ?>
         <?php else: ?>
@@ -267,208 +219,6 @@ $conexion->close();
         <?php endif; ?>
     </div>
 </section>
-
-<style>
-    .catalogo-pagina {
-        padding: 8rem 0;
-    }
-    
-    .titulo-pagina {
-        margin-bottom: 3rem;
-    }
-    
-    .filtros {
-        margin-bottom: 4rem;
-    }
-    
-    .formulario-filtro {
-        background-color: var(--gris-claro);
-        padding: 2rem;
-        border-radius: var(--border-radius);
-    }
-    
-    .filtro-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-        align-items: start;
-    }
-    
-    @media (min-width: 768px) {
-        .filtro-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-    
-    @media (min-width: 992px) {
-        .filtro-grid {
-            grid-template-columns: repeat(4, 1fr);
-        }
-    }
-    
-    .campo {
-        display: flex;
-        flex-direction: column;
-    }
-    
-    .campo label {
-        margin-bottom: 0.8rem;
-        font-weight: 500;
-    }
-    
-    .campo input,
-    .campo select {
-        padding: 1rem;
-        border: 1px solid #ddd;
-        border-radius: var(--border-radius);
-        font-size: 1.6rem;
-        height: 4.5rem;
-    }
-    
-    .botones-filtro {
-        display: flex;
-        gap: 0.8rem;
-    }
-    
-    .botones-filtro .btn {
-        flex: 1;
-        height: 4.5rem;
-    }
-    
-    .catalogo {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 3rem;
-        margin-bottom: 4rem;
-    }
-    
-    @media (min-width: 480px) {
-        .catalogo {
-            grid-template-columns: repeat(2, 1fr);
-        }
-    }
-    
-    @media (min-width: 768px) {
-        .catalogo {
-            grid-template-columns: repeat(3, 1fr);
-        }
-    }
-    
-    @media (min-width: 992px) {
-        .catalogo {
-            grid-template-columns: repeat(4, 1fr);
-        }
-    }
-    
-    .pelicula {
-        background-color: var(--blanco);
-        border-radius: var(--border-radius);
-        overflow: hidden;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-    
-    .pelicula:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-    }
-    
-    .pelicula-imagen {
-        height: 250px;
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-    }
-    
-    .pelicula-contenido {
-        padding: 1.5rem;
-    }
-    
-    .pelicula-titulo {
-        font-size: 1.8rem;
-        margin: 0 0 1rem 0;
-        font-weight: 600;
-        color: var(--negro);
-    }
-    
-    .pelicula-meta {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 1rem;
-        font-size: 1.4rem;
-        color: var(--gris-oscuro);
-    }
-    
-    .pelicula-genero {
-        display: inline-block;
-        background-color: var(--gris-claro);
-        color: var(--texto);
-        padding: 0.3rem 0.8rem;
-        border-radius: 0.3rem;
-        margin-bottom: 1rem;
-        font-size: 1.3rem;
-    }
-    
-    .pelicula-precio {
-        font-size: 1.8rem;
-        font-weight: 700;
-        color: var(--primario);
-        margin-bottom: 1.5rem;
-    }
-    
-    .pelicula-acciones {
-        display: flex;
-        gap: 1rem;
-    }
-    
-    .stock-agotado {
-        color: var(--error);
-        font-weight: 500;
-        margin-bottom: 1.5rem;
-    }
-    
-    .mensaje-vacio {
-        text-align: center;
-        padding: 3rem;
-        background-color: var(--gris-claro);
-        border-radius: var(--border-radius);
-    }
-    
-    .mensaje-vacio p {
-        margin-bottom: 1.5rem;
-        font-size: 1.8rem;
-    }
-    
-    .paginacion {
-        display: flex;
-        justify-content: center;
-        margin-top: 2rem;
-        gap: 0.5rem;
-    }
-    
-    .btn-pagina {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 3rem;
-        height: 3rem;
-        background-color: var(--gris-claro);
-        color: var(--texto);
-        border-radius: var(--border-radius);
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
-    
-    .btn-pagina.activa {
-        background-color: var(--primario);
-        color: var(--blanco);
-    }
-    
-    .btn-pagina:hover {
-        background-color: var(--primario-claro);
-        color: var(--blanco);
-    }
-</style>
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -499,17 +249,37 @@ $conexion->close();
                         if (contadorCarrito) {
                             contadorCarrito.textContent = data.total_items;
                         }
-                    } else {
-                        mostrarNotificacion(data.mensaje, 'error');
+                        // Recargar la página para mostrar la notificación
+                        location.reload();
                     }
                 })
                 .catch(error => {
-                    mostrarNotificacion('Error al añadir al carrito', 'error');
                     console.error('Error:', error);
+                    location.reload();
                 });
             });
         });
-        
+
+        function limpiarFiltros() {
+            // Limpiar inputs
+            document.getElementById('titulo').value = '';
+            document.getElementById('genero').selectedIndex = 0;
+            document.getElementById('director').value = '';
+            
+            // Eliminar parámetros de la URL actual
+            const url = new URL(window.location.href);
+            url.searchParams.delete('titulo');
+            url.searchParams.delete('genero');
+            url.searchParams.delete('director');
+            url.searchParams.delete('pagina');
+            
+            // Recargar la página con la URL limpia
+            window.location.href = url.pathname;
+        }
+
+        // Asignar el evento al botón
+        document.getElementById('limpiar-filtros').addEventListener('click', limpiarFiltros);
+                
         // Función para mostrar notificaciones
         function mostrarNotificacion(mensaje, tipo) {
             const notificacion = document.createElement('div');
