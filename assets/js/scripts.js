@@ -158,21 +158,6 @@ function eliminarPeliculaCarrito() {
             if (contadorCarrito) {
                 contadorCarrito.textContent = data.total_items;
             }
-            
-            // Si el carrito está vacío, mostrar mensaje
-            /*
-            if (data.total_items === 0) {
-                const seccionCarrito = document.querySelector('.carrito-pagina .contenedor');
-                seccionCarrito.innerHTML = `
-                    <h1 class="titulo-pagina">Carrito de Compra</h1>
-                    <div class="carrito-vacio">
-                        <i class="fas fa-shopping-cart"></i>
-                        <p>No hay productos en el carrito</p>
-                        <a href="catalogo.php" class="btn btn-primario">Ver Catálogo</a>
-                    </div>
-                `;
-            }
-                */
         } else {
             mostrarNotificacion(data.mensaje, 'error');
         }

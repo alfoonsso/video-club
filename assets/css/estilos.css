@@ -236,12 +236,6 @@ p {
     overflow: hidden;
     box-shadow: 0 2px 8px var(--sombra);
     background-color: var(--blanco);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.pelicula:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px var(--sombra);
 }
 
 .pelicula-imagen {

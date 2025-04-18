@@ -167,9 +167,13 @@ $conexion->close();
             <div class="catalogo">
                 <?php foreach ($peliculas as $pelicula): ?>
                     <div class="pelicula">
-                        <div class="pelicula-imagen" style="background-image: url('assets/img/peliculas/<?php echo $pelicula['imagen']; ?>')"></div>
+                        <a href="pelicula.php?id=<?php echo $pelicula['id']; ?>" class="pelicula-imagen-link">
+                            <div class="pelicula-imagen" style="background-image: url('assets/img/peliculas/<?php echo $pelicula['imagen']; ?>')"></div>
+                        </a>
                         <div class="pelicula-contenido">
-                            <h3 class="pelicula-titulo"><?php echo $pelicula['titulo']; ?></h3>
+                            <a href="pelicula.php?id=<?php echo $pelicula['id']; ?>" class="pelicula-titulo-link">
+                                <h3 class="pelicula-titulo"><?php echo $pelicula['titulo']; ?></h3>
+                            </a>
                             <div class="pelicula-meta">
                                 <span><?php echo $pelicula['director']; ?></span>
                                 <span><?php echo $pelicula['año']; ?></span>

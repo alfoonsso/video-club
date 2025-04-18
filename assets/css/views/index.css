@@ -1,6 +1,6 @@
 /* Estilos generales */
 :root {
-    --espacio-seccion: 4rem;
+      --espacio-seccion: 4rem;
 }
 
 .seccion {
@@ -29,7 +29,7 @@
 
 /* Hero */
 .hero {
-    background: linear-gradient(to right, rgba(45, 49, 66, 0.9), rgba(45, 49, 66, 0.6));
+    background: linear-gradient(to right, rgba(45, 49, 66, 0.9), rgb(194, 105, 33));
     background-size: cover;
     background-position: center;
     padding: 6rem 0;
@@ -45,6 +45,7 @@
     font-weight: 700;
     margin-bottom: 1.5rem;
     line-height: 1.2;
+    color: var(--blanco);
 }
 
 .hero-texto {
@@ -100,15 +101,8 @@
 .pelicula-card {
     flex: 0 0 auto;
     width: 180px;
-    border-radius: 0.8rem;
     overflow: hidden;
-    box-shadow: 0 2px 8px var(--sombra);
-    background-color: var(--blanco);
     transition: transform 0.3s ease;
-}
-
-.pelicula-card:hover {
-    transform: translateY(-5px);
 }
 
 .pelicula-enlace {
@@ -178,6 +172,7 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    padding-left: 0.5rem;
 }
 
 .pelicula-meta {
@@ -188,15 +183,22 @@
     color: var(--gris);
 }
 
+.pelicula-anio {
+    padding-left: 0.5rem;
+    font-weight: 2300;
+}
+
 .pelicula-precio {
     font-weight: 600;
     color: var(--acento);
+    padding-right: 0.5rem;
 }
 
 .pelicula-director {
     font-size: 1.3rem;
     color: var(--secundario);
     margin: 0;
+    padding-left: 0.5rem;
 }
 
 /* Grid de géneros */
@@ -226,7 +228,6 @@
 }
 
 .genero-card:hover {
-    transform: translateY(-5px);
     box-shadow: 0 5px 15px rgba(0,0,0,0.1);
     background-color: var(--primario);
 }
