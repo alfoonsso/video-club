@@ -1,0 +1,141 @@
+.pedidos-pagina {
+    padding: 5rem 0;
+}
+
+.titulo-pagina {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.pedido {
+    background-color: var(--blanco);
+    border-radius: 1rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.dark-mode .pedido {
+    background-color: var(--negro);
+    box-shadow: 0 2px 10px rgba(255, 255, 255, 0.05);
+}
+
+.pedido-cabecera {
+    padding: 2rem;
+    border-bottom: 1px solid var(--gris-claro);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pedido-numero h3 {
+    margin: 0;
+}
+
+.pedido-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+}
+
+.pedido-meta p {
+    margin: 0;
+}
+
+.pedido-meta span {
+    font-weight: 700;
+}
+
+.pedido-estado {
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+}
+
+.pedido-estado.pendiente {
+    background-color: rgba(241, 196, 15, 0.2);
+    color: #f39c12;
+}
+
+.pedido-estado.enviado {
+    background-color: rgba(52, 152, 219, 0.2);
+    color: #2980b9;
+}
+
+.pedido-estado.entregado {
+    background-color: rgba(46, 204, 113, 0.2);
+    color: #27ae60;
+}
+
+.pedido-detalles {
+    padding: 2rem;
+}
+
+.btn-ver-detalles {
+    background-color: var(--secundario);
+    color: var(--blanco);
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-weight: 700;
+    margin-bottom: 2rem;
+}
+
+.pedido-detalle-contenido {
+    display: none;
+}
+
+.pedido-detalle-contenido.mostrar {
+    display: block;
+}
+
+.cargando {
+    font-style: italic;
+    color: var(--gris-oscuro);
+}
+
+.dark-mode .cargando {
+    color: var(--gris-claro);
+}
+
+.sin-pedidos {
+    text-align: center;
+    padding: 5rem 0;
+}
+
+.sin-pedidos p {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--gris-oscuro);
+}
+
+.dark-mode .sin-pedidos p {
+    color: var(--gris-claro);
+}
+
+.detalle-pedido {
+    margin-bottom: 1.5rem;
+}
+
+.detalle-pedido-cabecera {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    gap: 1rem;
+    font-weight: 700;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--gris-claro);
+    margin-bottom: 1rem;
+}
+
+.detalle-pedido-item {
+    display: grid;
+    grid-template-columns: 3fr 1fr 1fr 1fr;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--gris-claro);
+}
+
+.detalle-pedido-item:last-child {
+    border-bottom: none;
+}

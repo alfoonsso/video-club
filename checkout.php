@@ -264,7 +264,7 @@ $conexion->close();
             const ciudad = document.getElementById('ciudad').value;
             const pais = document.getElementById('pais').value;
             
-            if (!direccion || !codigoPostal || !ciudad || !provincia) {
+            if (!direccion || !codigoPostal || !ciudad || !pais) {
                 alert('Por favor, complete todos los campos de dirección');
                 return;
             }
