@@ -25,7 +25,8 @@ $vista_actual = obtenerVistaActual();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="assets/js/scripts.js" defer></script>
-
+    <!-- CDN de Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body>
     <header class="site-header">

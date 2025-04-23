@@ -33,6 +33,7 @@
     overflow: hidden;
     box-shadow: 0 2px 8px var(--sombra);
     aspect-ratio: 2/3; /* Proporción estándar de un póster de película */
+    height: 75%;
 }
 
 .pelicula-imagen img {
@@ -60,6 +61,19 @@
     color: var(--secundario);
 }
 
+.pelicula-meta-columns {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+.pelicula-meta-col {
+    flex: 1 1 200px;
+    min-width: 200px;
+}
+.pelicula-meta-col p {
+    margin: 4px 0;
+}
+
 .pelicula-precio-contenedor {
     display: flex;
     align-items: center;
@@ -76,6 +90,7 @@
 .disponibilidad {
     font-weight: 600;
     padding: 0.5rem 1rem;
+    margin-bottom: 1.5rem;
     border-radius: var(--border-radius);
 }
 
@@ -109,6 +124,7 @@
     display: flex;
     align-items: center;
     gap: 1rem;
+    margin-top: 2.5rem;
 }
 
 .valoracion-promedio .valor {
@@ -123,10 +139,11 @@
 .num-valoraciones {
     color: var(--gris);
     font-size: 1.4rem;
+    margin-top: 2.5rem;
 }
 
 .valoracion-form-container {
-    margin: 4rem 0;
+    margin-top: 0;
 }
 
 .valoracion-form-container h2 {

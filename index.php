@@ -32,7 +32,7 @@ if ($resultado && $resultado->num_rows > 0) {
 }
 
 // Obtener películas por géneros populares
-$query = "SELECT DISTINCT genero FROM peliculas LIMIT 4";
+$query = "SELECT DISTINCT genero FROM peliculas LIMIT 5";
 $resultado = $conexion->query($query);
 $generos = [];
 

@@ -152,12 +152,32 @@ $conexion->close();
             </div>
             
             <div class="pelicula-info">
-                <h1 class="pelicula-titulo"><?php echo $pelicula['titulo']; ?></h1>
+                <h1 class="pelicula-titulo"><b><?php echo $pelicula['titulo']; ?></b></h1>
                 
-                <div class="pelicula-meta">
-                    <p><span>Director:</span> <?php echo $pelicula['director']; ?></p>
-                    <p><span>Año:</span> <?php echo $pelicula['año']; ?></p>
-                    <p><span>Género:</span> <?php echo $pelicula['genero']; ?></p>
+                <div class="pelicula-meta-columns">
+                    <div class="pelicula-meta-col">
+                        <p><span><b>Director:</b></span> <?php echo $pelicula['director']; ?></p>
+                        <p><span><b>Año:</b></span> <?php echo $pelicula['año']; ?></p>
+                        <p><span><b>Género:</b></span> <?php echo $pelicula['genero']; ?></p>
+                        <?php if(!empty($pelicula['duracion'])): ?>
+                            <p><span><b>Duración:</b></span> <?php echo $pelicula['duracion']; ?> minutos</p>
+                        <?php endif; ?> 
+                        <?php if(!empty($pelicula['pais'])): ?>
+                            <p><span><b>País:</b></span> <?php echo $pelicula['pais']; ?></p>
+                        <?php endif; ?>
+                        <br>
+                    </div>
+                    <div class="pelicula-meta-col">
+                        <?php if(!empty($pelicula['formato'])): ?>
+                            <p><span><b>Formato:</b></span> <?php echo $pelicula['formato']; ?></p>
+                        <?php endif; ?>
+                        <?php if(!empty($pelicula['clasificacion'])): ?>
+                            <p><span><b>Clasificación:</b></span> <?php echo $pelicula['clasificacion']; ?></p>
+                        <?php endif; ?>
+                        <?php if(!empty($pelicula['reparto'])): ?>
+                            <p><span><b>Reparto:</b></span> <?php echo $pelicula['reparto']; ?></p>
+                        <?php endif; ?>
+                    </div>
                 </div>
                 
                 <div class="pelicula-precio-contenedor">
@@ -171,7 +191,7 @@ $conexion->close();
                 </div>
                 
                 <div class="pelicula-descripcion">
-                    <h3>Sinopsis</h3>
+                    <h3><b>Sinopsis</b></h3>
                     <p><?php echo $pelicula['descripcion']; ?></p>
                 </div>
                 
