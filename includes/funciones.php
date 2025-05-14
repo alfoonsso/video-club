@@ -165,3 +165,20 @@ function formatearFecha($fecha) {
     
     return "$dia de $mes de $anio";
 }
+
+/**
+ * Genera un token CSRF si no existe
+ */
+function generarTokenCSRF() {
+    if (!isset($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/**
+ * Verifica si el token CSRF es válido
+ */
+function verificarTokenCSRF($token) {
+    return isset($_SESSION['csrf_token']) && $_SESSION['csrf_token'] === $token;
+}

@@ -9,6 +9,39 @@ iniciarSesion();
 // Obtener la vista
 $vista_actual = obtenerVistaActual();
 
+// Actualizar contador del carrito solo cuando sea necesario
+if (estaAutenticado()) {
+    // Verificar si necesitamos actualizar el contador del carrito
+    $actualizar_carrito = false;
+    
+    // Actualizar contador si no existe en sesión o si venimos de una acción que modifica el carrito
+    if (!isset($_SESSION['total_carrito']) || 
+        isset($_GET['carrito_actualizado']) || 
+        strpos($_SERVER['PHP_SELF'], 'carrito.php') !== false ||
+        strpos($_SERVER['PHP_SELF'], 'checkout.php') !== false) {
+        
+        $actualizar_carrito = true;
+    }
+    
+    if ($actualizar_carrito) {
+        $conexion_header = conectarDB();
+        $usuario_id = $_SESSION['usuario_id'];
+        $query = "SELECT SUM(cantidad) as total FROM carrito WHERE usuario_id = ?";
+        $stmt = $conexion_header->prepare($query);
+        $stmt->bind_param('i', $usuario_id);
+        $stmt->execute();
+        $resultado = $stmt->get_result();
+        
+        if ($resultado && $resultado->num_rows > 0) {
+            $row = $resultado->fetch_assoc();
+            $_SESSION['total_carrito'] = (int) $row['total'];
+        } else {
+            $_SESSION['total_carrito'] = 0;
+        }
+        
+        $conexion_header->close();
+    }
+}
 // A partir de aquí puede haber salida HTML
 ?><!DOCTYPE html>
 <html lang="es">
@@ -25,8 +58,20 @@ $vista_actual = obtenerVistaActual();
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="assets/js/scripts.js" defer></script>
+    <?php if (in_array($vista_actual, ['carrito', 'checkout'])): ?>
+    <script src="assets/js/modules/carrito.js" defer></script>
+    <?php endif; ?>
+    <?php if ($vista_actual === 'pelicula'): ?>
+    <script src="assets/js/modules/valoraciones.js" defer></script>
+    <?php endif; ?>
     <!-- CDN de Tailwind -->
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Token CSRF para formularios -->
+    <?php if (!isset($_SESSION['csrf_token'])): ?>
+        <?php $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); ?>
+    <?php endif; ?>
+
 </head>
 <body>
     <header class="site-header">
