@@ -108,7 +108,6 @@ function generarMetadataStripe($usuario_id, $usuario, $items, $datos_envio) {
 }
 
 function finalizarPagoExitoso($pedido_id) {
-    $_SESSION['mensaje'] = 'Pago procesado correctamente. Su pedido ha sido creado.';
     $_SESSION['mensaje_tipo'] = 'exito';
     $_SESSION['pedido_id'] = $pedido_id;
     redirigir('../confirmacion.php');

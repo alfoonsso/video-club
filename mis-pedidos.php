@@ -30,8 +30,9 @@ $conexion->close();
 ?>
 
 <section class="pedidos-pagina">
-    <div class="contenedor">
-        <h1 class="titulo-pagina">Mis Pedidos</h1>
+    <div class="contenedor">  
+    <h1 class="titulo-pagina">Mis Pedidos</h1>
+        
         
         <?php if (!empty($pedidos)): ?>
             <div class="pedidos-lista">

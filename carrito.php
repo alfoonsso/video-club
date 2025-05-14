@@ -44,7 +44,7 @@ $conexion->close();
             <div class="carrito-contenido">
                 <div class="carrito-items">
                     <div class="carrito-cabecera">
-                        <div class="carrito-col">Imagen</div>
+                        <div class="carrito-col">Póster</div>
                         <div class="carrito-col">Película</div>
                         <div class="carrito-col">Precio</div>
                         <div class="carrito-col">Cantidad</div>

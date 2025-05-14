@@ -196,7 +196,7 @@ $conexion->close();
                             <div class="tarjeta-seguridad">
                                 <i class="fas fa-lock"></i> Tus datos están protegidos con encriptación SSL
                             </div>
-                            <!--<p class="tarjeta-prueba">Para pruebas, usa el número: 4242 4242 4242 4242</p>-->
+                            <!-- Para pruebas, usa el número: 4242 4242 4242 4242 -->
                         </div>
                     </div>
                 </div>

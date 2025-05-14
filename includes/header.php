@@ -76,7 +76,7 @@ $vista_actual = obtenerVistaActual();
                                 <button class="btn-usuario"><i class="fas fa-user"></i></button>
                                 <div class="dropdown-menu">
                                     <span class="usuario-nombre"><?php echo $_SESSION['usuario_nombre']; ?></span>
-                                    <a href="mi_cuenta.php"><i class="fas fa-user-circle"></i> Mi Cuenta</a>
+                                    <a href="mi-cuenta.php"><i class="fas fa-user-circle"></i> Mi Cuenta</a>
                                     <a href="mis-pedidos.php"><i class="fas fa-shopping-bag"></i> Mis Pedidos</a>
                                     <?php if(esAdmin()): ?>
                                         <a href="admin.php"><i class="fas fa-tools"></i> Administración</a>
