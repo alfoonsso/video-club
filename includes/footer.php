@@ -20,12 +20,13 @@
                             <li><a href="login.php">Iniciar Sesión</a></li>
                             <li><a href="registro.php">Registrarse</a></li>
                         <?php endif; ?>
+                        <li><a href="politica-privacidad.php">Política de Privacidad</a></li>
                     </ul>
                 </div>
                 
                 <div class="footer-item footer-contact">
                     <h3>Contacto</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Calle Película 123, Ciudad</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Calle Resurrección 23, Cáceres</p>
                     <p><i class="fas fa-phone"></i> +34 600 000 000</p>
                     <p><i class="fas fa-envelope"></i> info@videoclub.com</p>
                 </div>
