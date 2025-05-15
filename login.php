@@ -44,12 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['usuario_email'] = $usuario['email'];
                 $_SESSION['rol'] = $usuario['rol'];
                 
-                // Redirigir según rol
-                if ($usuario['rol'] === 'admin') {
-                    redirigir('admin.php');
-                } else {
-                    redirigir('index.php');
-                }
+                redirigir('index.php');
             } else {
                 $errores[] = 'La contraseña es incorrecta';
             }

@@ -22,47 +22,60 @@ $stmt->execute();
 $usuario = $stmt->get_result()->fetch_assoc();
 
 // Obtener pedidos del usuario
-$pagina_actual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
-$resultados_por_pagina = 5;
-$offset = ($pagina_actual - 1) * $resultados_por_pagina;
+$pagina_actual_pedidos = isset($_GET['pagina_pedidos']) ? (int)$_GET['pagina_pedidos'] : 1;
+$resultados_por_pagina_pedidos = 2;
+$offset_pedidos = ($pagina_actual_pedidos - 1) * $resultados_por_pagina_pedidos;
 
 // Contar total de pedidos para la paginación
-$query_total = "SELECT COUNT(*) as total FROM pedidos WHERE usuario_id = ?";
-$stmt_total = $conexion->prepare($query_total);
-$stmt_total->bind_param('i', $usuario_id);
-$stmt_total->execute();
-$total_pedidos = $stmt_total->get_result()->fetch_assoc()['total'];
-$total_paginas = ceil($total_pedidos / $resultados_por_pagina);
+$query_total_pedidos = "SELECT COUNT(*) as total FROM pedidos WHERE usuario_id = ?";
+$stmt_total_pedidos = $conexion->prepare($query_total_pedidos);
+$stmt_total_pedidos->bind_param('i', $usuario_id);
+$stmt_total_pedidos->execute();
+$total_pedidos_count = $stmt_total_pedidos->get_result()->fetch_assoc()['total'];
+$total_paginas_pedidos = ceil($total_pedidos_count / $resultados_por_pagina_pedidos);
 
 // Obtener pedidos con paginación
-$query = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha DESC LIMIT ? OFFSET ?";
-$stmt = $conexion->prepare($query);
-$stmt->bind_param('iii', $usuario_id, $resultados_por_pagina, $offset);
-$stmt->execute();
-$resultado = $stmt->get_result();
+$query_pedidos = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha DESC LIMIT ? OFFSET ?";
+$stmt_pedidos = $conexion->prepare($query_pedidos);
+$stmt_pedidos->bind_param('iii', $usuario_id, $resultados_por_pagina_pedidos, $offset_pedidos);
+$stmt_pedidos->execute();
+$resultado_pedidos = $stmt_pedidos->get_result();
 $pedidos = [];
 
-if ($resultado && $resultado->num_rows > 0) {
-    while ($pedido = $resultado->fetch_assoc()) {
+if ($resultado_pedidos && $resultado_pedidos->num_rows > 0) {
+    while ($pedido = $resultado_pedidos->fetch_assoc()) {
         $pedidos[] = $pedido;
     }
 }
 
 // Obtener películas valoradas por el usuario
-$query = "SELECT v.*, p.titulo, p.imagen 
-          FROM valoraciones v 
-          JOIN peliculas p ON v.pelicula_id = p.id 
-          WHERE v.usuario_id = ? 
-          ORDER BY v.fecha DESC 
-          LIMIT 5";
-$stmt = $conexion->prepare($query);
-$stmt->bind_param('i', $usuario_id);
-$stmt->execute();
-$resultado = $stmt->get_result();
+$pagina_actual_valoraciones = isset($_GET['pagina_valoraciones']) ? (int)$_GET['pagina_valoraciones'] : 1;
+$resultados_por_pagina_valoraciones = 2; // Puedes ajustar este número
+$offset_valoraciones = ($pagina_actual_valoraciones - 1) * $resultados_por_pagina_valoraciones;
+
+// Contar total de valoraciones para la paginación
+$query_total_valoraciones = "SELECT COUNT(*) as total FROM valoraciones WHERE usuario_id = ?";
+$stmt_total_valoraciones = $conexion->prepare($query_total_valoraciones);
+$stmt_total_valoraciones->bind_param('i', $usuario_id);
+$stmt_total_valoraciones->execute();
+$total_valoraciones_count = $stmt_total_valoraciones->get_result()->fetch_assoc()['total'];
+$total_paginas_valoraciones = ceil($total_valoraciones_count / $resultados_por_pagina_valoraciones);
+
+// Obtener valoraciones con paginación
+$query_valoraciones = "SELECT v.*, p.titulo, p.imagen 
+                       FROM valoraciones v 
+                       JOIN peliculas p ON v.pelicula_id = p.id 
+                       WHERE v.usuario_id = ? 
+                       ORDER BY v.fecha DESC 
+                       LIMIT ? OFFSET ?";
+$stmt_valoraciones = $conexion->prepare($query_valoraciones);
+$stmt_valoraciones->bind_param('iii', $usuario_id, $resultados_por_pagina_valoraciones, $offset_valoraciones);
+$stmt_valoraciones->execute();
+$resultado_valoraciones = $stmt_valoraciones->get_result();
 $valoraciones = [];
 
-if ($resultado && $resultado->num_rows > 0) {
-    while ($valoracion = $resultado->fetch_assoc()) {
+if ($resultado_valoraciones && $resultado_valoraciones->num_rows > 0) {
+    while ($valoracion = $resultado_valoraciones->fetch_assoc()) {
         $valoraciones[] = $valoracion;
     }
 }
@@ -91,8 +104,6 @@ require_once 'includes/header.php';
                 
                 <ul class="menu-usuario">
                     <li class="activo"><a href="#perfil"><i class="fas fa-user"></i> Mi Perfil</a></li>
-                    <li><a href="#pedidos"><i class="fas fa-shopping-bag"></i> Mis Pedidos</a></li>
-                    <li><a href="#valoraciones"><i class="fas fa-star"></i> Mis Valoraciones</a></li>
                     <li><a href="logout.php"><i class="fas fa-sign-out-alt"></i> Cerrar Sesión</a></li>
                 </ul>
             </div>
@@ -154,32 +165,26 @@ require_once 'includes/header.php';
                         </div>
                         
                         <!-- Paginación -->
-                        <?php if ($total_paginas > 1): ?>
+                        <?php if ($total_paginas_pedidos > 1): ?>
                             <div class="paginacion">
-                                <?php if ($pagina_actual > 1): ?>
-                                    <a href="mi_cuenta.php?pagina=1#pedidos" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
-                                    <a href="mi_cuenta.php?pagina=<?php echo $pagina_actual - 1; ?>#pedidos" class="btn-pagina"><i class="fas fa-angle-left"></i></a>
+                                <?php if ($pagina_actual_pedidos > 1): ?>
+                                    <a href="mi-cuenta.php?pagina_pedidos=1" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
+                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $pagina_actual_pedidos - 1; ?>" class="btn-pagina"><i class="fas fa-angle-left"></i></a>
                                 <?php endif; ?>
                                 
-                                <?php for ($i = max(1, $pagina_actual - 2); $i <= min($total_paginas, $pagina_actual + 2); $i++): ?>
-                                    <a href="mi_cuenta.php?pagina=<?php echo $i; ?>#pedidos" class="btn-pagina <?php echo $i === $pagina_actual ? 'activa' : ''; ?>">
+                                <?php for ($i = max(1, $pagina_actual_pedidos - 2); $i <= min($total_paginas_pedidos, $pagina_actual_pedidos + 2); $i++): ?>
+                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $i; ?>" class="btn-pagina <?php echo $i === $pagina_actual_pedidos ? 'activa' : ''; ?>">
                                         <?php echo $i; ?>
                                     </a>
                                 <?php endfor; ?>
                                 
-                                <?php if ($pagina_actual < $total_paginas): ?>
-                                    <a href="mi_cuenta.php?pagina=<?php echo $pagina_actual + 1; ?>#pedidos" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
-                                    <a href="mi_cuenta.php?pagina=<?php echo $total_paginas; ?>#pedidos" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>
+                                <?php if ($pagina_actual_pedidos < $total_paginas_pedidos): ?>
+                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $pagina_actual_pedidos + 1; ?>" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
+                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $total_paginas_pedidos; ?>" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>
                                 <?php endif; ?>
                             </div>
-                        <?php endif; ?>
-                    <?php else: ?>
-                        <div class="mensaje-vacio">
-                            <i class="fas fa-box-open"></i>
-                            <p>No tienes pedidos recientes</p>
-                            <a href="catalogo.php" class="btn btn-primario">Ir a Comprar</a>
-                        </div>
-                    <?php endif; ?>
+                        <?php endif;?>
+                    <?php endif;?>
                 </div>
                 
                 <!-- Valoraciones recientes -->
@@ -211,6 +216,26 @@ require_once 'includes/header.php';
                                 </div>
                             <?php endforeach; ?>
                         </div>
+                        <!-- Paginación para valoraciones -->
+                        <?php if ($total_paginas_valoraciones > 1): ?>
+                            <div class="paginacion">
+                                <?php if ($pagina_actual_valoraciones > 1): ?>
+                                    <a href="mi-cuenta.php?pagina_valoraciones=1" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
+                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $pagina_actual_valoraciones - 1; ?>" class="btn-pagina"><i class="fas fa-angle-left"></i></a>
+                                <?php endif; ?>
+                                
+                                <?php for ($i = max(1, $pagina_actual_valoraciones - 2); $i <= min($total_paginas_valoraciones, $pagina_actual_valoraciones + 2); $i++): ?>
+                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $i; ?>" class="btn-pagina <?php echo $i === $pagina_actual_valoraciones ? 'activa' : ''; ?>">
+                                        <?php echo $i; ?>
+                                    </a>
+                                <?php endfor; ?>
+                                
+                                <?php if ($pagina_actual_valoraciones < $total_paginas_valoraciones): ?>
+                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $pagina_actual_valoraciones + 1; ?>" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
+                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $total_paginas_valoraciones; ?>" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>
+                                <?php endif; ?>
+                            </div>
+                        <?php endif; ?>
                     <?php else: ?>
                         <div class="mensaje-vacio">
                             <i class="fas fa-star"></i>
@@ -225,3 +250,4 @@ require_once 'includes/header.php';
 </section>
 
 <?php require_once 'includes/footer.php'; ?> 
+<script src="assets/js/modules/mi-cuenta.js"></script>

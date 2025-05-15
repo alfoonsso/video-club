@@ -18,28 +18,50 @@ $query = "SELECT SUM(total) as total FROM pedidos";
 $resultado = $conexion->query($query);
 $total_ventas = $resultado->fetch_assoc()['total'] ?? 0;
 
-// Pedidos recientes
-$query = "SELECT p.*, u.nombre as usuario_nombre 
-          FROM pedidos p 
-          JOIN usuarios u ON p.usuario_id = u.id 
-          ORDER BY p.fecha DESC 
-          LIMIT 5";
-$resultado = $conexion->query($query);
+// Pedidos recientes con paginación
+$pagina_actual_pr = isset($_GET['pagina_pr']) ? (int)$_GET['pagina_pr'] : 1;
+$resultados_por_pagina_pr = 5; // Puedes ajustar este número
+$offset_pr = ($pagina_actual_pr - 1) * $resultados_por_pagina_pr;
+
+$query_total_pr = "SELECT COUNT(*) as total FROM pedidos";
+$total_pedidos_pr_count = $conexion->query($query_total_pr)->fetch_assoc()['total'];
+$total_paginas_pr = ceil($total_pedidos_pr_count / $resultados_por_pagina_pr);
+
+$query_pedidos_recientes = "SELECT p.*, u.nombre as usuario_nombre 
+                            FROM pedidos p 
+                            JOIN usuarios u ON p.usuario_id = u.id 
+                            ORDER BY p.fecha DESC 
+                            LIMIT ? OFFSET ?";
+$stmt_pedidos_recientes = $conexion->prepare($query_pedidos_recientes);
+$stmt_pedidos_recientes->bind_param('ii', $resultados_por_pagina_pr, $offset_pr);
+$stmt_pedidos_recientes->execute();
+$resultado_pr = $stmt_pedidos_recientes->get_result();
 $pedidos_recientes = [];
 
-if ($resultado && $resultado->num_rows > 0) {
-    while ($pedido = $resultado->fetch_assoc()) {
+if ($resultado_pr && $resultado_pr->num_rows > 0) {
+    while ($pedido = $resultado_pr->fetch_assoc()) {
         $pedidos_recientes[] = $pedido;
     }
 }
 
-// Películas con poco stock
-$query = "SELECT id, titulo, director, stock FROM peliculas WHERE stock < 5 ORDER BY stock ASC LIMIT 2";
-$resultado = $conexion->query($query);
+// Películas con poco stock con paginación
+$pagina_actual_ps = isset($_GET['pagina_ps']) ? (int)$_GET['pagina_ps'] : 1;
+$resultados_por_pagina_ps = 5; // Ajustado de 2 a 5 para mejor paginación
+$offset_ps = ($pagina_actual_ps - 1) * $resultados_por_pagina_ps;
+
+$query_total_ps = "SELECT COUNT(*) as total FROM peliculas WHERE stock < 5";
+$total_peliculas_ps_count = $conexion->query($query_total_ps)->fetch_assoc()['total'];
+$total_paginas_ps = ceil($total_peliculas_ps_count / $resultados_por_pagina_ps);
+
+$query_poco_stock = "SELECT id, titulo, director, stock FROM peliculas WHERE stock < 5 ORDER BY stock ASC LIMIT ? OFFSET ?";
+$stmt_poco_stock = $conexion->prepare($query_poco_stock);
+$stmt_poco_stock->bind_param('ii', $resultados_por_pagina_ps, $offset_ps);
+$stmt_poco_stock->execute();
+$resultado_ps = $stmt_poco_stock->get_result();
 $poco_stock = [];
 
-if ($resultado && $resultado->num_rows > 0) {
-    while ($pelicula = $resultado->fetch_assoc()) {
+if ($resultado_ps && $resultado_ps->num_rows > 0) {
+    while ($pelicula = $resultado_ps->fetch_assoc()) {
         $poco_stock[] = $pelicula;
     }
 }
@@ -134,12 +156,16 @@ if ($resultado && $resultado->num_rows > 0) {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+                <?php
+                    $params_for_pr_nav = ['accion' => 'dashboard'];
+                    if (isset($_GET['pagina_ps'])) {
+                        $params_for_pr_nav['pagina_ps'] = $_GET['pagina_ps'];
+                    }
+                    echo generarPaginacion($pagina_actual_pr, $total_paginas_pr, $params_for_pr_nav, 'admin.php');
+                ?>
             </div>
         <?php else: ?>
-            <div class="empty-state">
-                <i class="fas fa-box-open"></i>
-                <p>No hay pedidos recientes</p>
-            </div>
+            <p class="no-items">No hay pedidos recientes.</p>
         <?php endif; ?>
     </div>
 
@@ -181,13 +207,17 @@ if ($resultado && $resultado->num_rows > 0) {
                         <?php endforeach; ?>
                     </tbody>
                 </table>
+                <?php
+                    $params_for_ps_nav = ['accion' => 'dashboard'];
+                    if (isset($_GET['pagina_pr'])) {
+                        $params_for_ps_nav['pagina_pr'] = $_GET['pagina_pr'];
+                    }
+                    echo generarPaginacion($pagina_actual_ps, $total_paginas_ps, $params_for_ps_nav, 'admin.php');
+                ?>
             </div>
-        <?php else: ?>
-            <div class="empty-state">
-                <i class="fas fa-check-circle"></i>
-                <p>No hay películas con poco stock</p>
-            </div>
-        <?php endif; ?>
+            <?php else: ?>
+                <p class="no-items">No hay películas con poco stock.</p>
+            <?php endif; ?>
     </div>
 </div>
 
