@@ -87,11 +87,6 @@ require_once 'includes/header.php';
     </div>
 </section>
 
-<div class="mapa-contacto">
-    <h2>Nuestra Ubicación</h2>
-    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12144.482770155595!2d-3.703790955721105!3d40.41685467936275!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd422997800a3c81%3A0xc436dec1618c2269!2sPuerta%20del%20Sol%2C%20Madrid!5e0!3m2!1ses!2ses!4v1620120000000!5m2!1ses!2ses" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-</div>
-
 <style>
     .contacto-pagina {
         padding: 5rem 0;

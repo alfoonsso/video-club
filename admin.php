@@ -17,209 +17,132 @@ $accion = $_GET['accion'] ?? 'dashboard';
 // Conexión a la base de datos
 $conexion = conectarDB();
 
-// Procesar el formulario para añadir o editar películas
+// Procesar el formulario para usuarios
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    if (isset($_POST['guardar_pelicula'])) {
-        // Obtener y limpiar datos
-        $id = isset($_POST['id']) ? filter_var($_POST['id'], FILTER_VALIDATE_INT) : null;
-        $titulo = limpiarDatos($_POST['titulo'] ?? '');
-        $director = limpiarDatos($_POST['director'] ?? '');
-        $ano = filter_var($_POST['ano'] ?? 0, FILTER_VALIDATE_INT);
-        $genero = limpiarDatos($_POST['genero'] ?? '');
-        $precio = filter_var($_POST['precio'] ?? 0, FILTER_VALIDATE_FLOAT);
-        $stock = filter_var($_POST['stock'] ?? 0, FILTER_VALIDATE_INT);
-        $descripcion = limpiarDatos($_POST['descripcion'] ?? '');
+    // Procesar formulario de usuario
+    $id = isset($_POST['id']) ? filter_var($_POST['id'], FILTER_VALIDATE_INT) : null;
+    $nombre = limpiarDatos($_POST['nombre'] ?? '');
+    $email = limpiarDatos($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $rol = $_POST['rol'] ?? 'cliente';
+    
+    // Validar datos
+    $errores = [];
+    
+    if (empty($nombre)) {
+        $errores[] = 'El nombre es obligatorio';
+    }
+    
+    if (empty($email)) {
+        $errores[] = 'El email es obligatorio';
+    } elseif (!validarEmail($email)) {
+        $errores[] = 'El email no es válido';
+    }
+    
+    if (!$id && empty($password)) {
+        $errores[] = 'La contraseña es obligatoria para nuevos usuarios';
+    }
+    
+    // Verificar si el email ya existe (excepto para el usuario actual)
+    if (!empty($email)) {
+        $query = "SELECT id FROM usuarios WHERE email = ? AND id != ?";
+        $stmt = $conexion->prepare($query);
+        $id_validacion = $id ?? 0;
+        $stmt->bind_param('si', $email, $id_validacion);
+        $stmt->execute();
         
-        // Validar datos
-        $errores = [];
-        
-        if (empty($titulo)) {
-            $errores[] = 'El título es obligatorio';
+        if ($stmt->get_result()->num_rows > 0) {
+            $errores[] = 'El email ya está registrado';
         }
-        
-        if (empty($director)) {
-            $errores[] = 'El director es obligatorio';
-        }
-        
-        if (!$ano || $ano < 1900 || $ano > date('Y')) {
-            $errores[] = 'El año no es válido';
-        }
-        
-        if (empty($genero)) {
-            $errores[] = 'El género es obligatorio';
-        }
-        
-        if (!$precio || $precio <= 0) {
-            $errores[] = 'El precio debe ser mayor que 0';
-        }
-        
-        if ($stock < 0) {
-            $errores[] = 'El stock no puede ser negativo';
-        }
-        
-        // Si no hay errores, guardar en la base de datos
-        if (empty($errores)) {
-            // Procesar imagen si se ha subido
-            $imagen = 'default.jpg';
-            
-            if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
-                $extension = pathinfo($_FILES['imagen']['name'], PATHINFO_EXTENSION);
-                $nombre_imagen = md5(uniqid(rand(), true)) . '.' . $extension;
-                $directorio_imagen = 'assets/img/peliculas/';
-                
-                if (!file_exists($directorio_imagen)) {
-                    mkdir($directorio_imagen, 0777, true);
-                }
-                
-                if (move_uploaded_file($_FILES['imagen']['tmp_name'], $directorio_imagen . $nombre_imagen)) {
-                    $imagen = $nombre_imagen;
-                }
-            } elseif ($id) {
-                // Si estamos editando y no se sube imagen, mantener la actual
-                $query = "SELECT imagen FROM peliculas WHERE id = ?";
+    }
+    
+    // Si no hay errores, guardar en la base de datos
+    if (empty($errores)) {
+        if ($id) {
+            // Actualizar usuario
+            if (!empty($password)) {
+                // Si hay nueva contraseña
+                $password_hash = encriptarPassword($password);
+                $query = "UPDATE usuarios SET nombre = ?, email = ?, contraseña = ?, rol = ? WHERE id = ?";
                 $stmt = $conexion->prepare($query);
-                $stmt->bind_param('i', $id);
-                $stmt->execute();
-                $resultado = $stmt->get_result();
-                
-                if ($resultado->num_rows > 0) {
-                    $imagen = $resultado->fetch_assoc()['imagen'];
-                }
-            }
-            
-            // Insertar o actualizar película
-            if ($id) {
-                $query = "UPDATE peliculas SET titulo = ?, director = ?, año = ?, genero = ?, precio = ?, stock = ?, imagen = ? WHERE id = ?";
-                $stmt = $conexion->prepare($query);
-                $stmt->bind_param('ssissssi', $titulo, $director, $ano, $genero, $precio, $stock, $imagen, $id);
-                $mensaje = 'Película actualizada correctamente';
+                $stmt->bind_param('ssssi', $nombre, $email, $password_hash, $rol, $id);
             } else {
-                $query = "INSERT INTO peliculas (titulo, director, año, genero, precio, stock, imagen) VALUES (?, ?, ?, ?, ?, ?, ?)";
+                // Si no hay nueva contraseña
+                $query = "UPDATE usuarios SET nombre = ?, email = ?, rol = ? WHERE id = ?";
                 $stmt = $conexion->prepare($query);
-                $stmt->bind_param('ssissss', $titulo, $director, $ano, $genero, $precio, $stock, $imagen);
-                $mensaje = 'Película añadida correctamente';
+                $stmt->bind_param('sssi', $nombre, $email, $rol, $id);
             }
-            
-            if ($stmt->execute()) {
-                $_SESSION['mensaje'] = $mensaje;
-                $_SESSION['mensaje_tipo'] = 'exito';
-                redirigir('admin.php?accion=peliculas');
-            } else {
-                $errores[] = 'Error al guardar la película: ' . $conexion->error;
-            }
-        }
-    } elseif (isset($_POST['guardar_usuario'])) {
-        // Procesar formulario de usuario
-        $id = isset($_POST['id']) ? filter_var($_POST['id'], FILTER_VALIDATE_INT) : null;
-        $nombre = limpiarDatos($_POST['nombre'] ?? '');
-        $email = limpiarDatos($_POST['email'] ?? '');
-        $password = $_POST['password'] ?? '';
-        $rol = $_POST['rol'] ?? 'cliente';
-        
-        // Validar datos
-        $errores = [];
-        
-        if (empty($nombre)) {
-            $errores[] = 'El nombre es obligatorio';
-        }
-        
-        if (empty($email)) {
-            $errores[] = 'El email es obligatorio';
-        } elseif (!validarEmail($email)) {
-            $errores[] = 'El email no es válido';
-        }
-        
-        if (!$id && empty($password)) {
-            $errores[] = 'La contraseña es obligatoria para nuevos usuarios';
-        }
-        
-        // Verificar si el email ya existe (excepto para el usuario actual)
-        if (!empty($email)) {
-            $query = "SELECT id FROM usuarios WHERE email = ? AND id != ?";
+            $mensaje = 'Usuario actualizado correctamente';
+        } else {
+            // Insertar nuevo usuario
+            $password_hash = encriptarPassword($password);
+            $query = "INSERT INTO usuarios (nombre, email, contraseña, rol) VALUES (?, ?, ?, ?)";
             $stmt = $conexion->prepare($query);
-            $id_validacion = $id ?? 0;
-            $stmt->bind_param('si', $email, $id_validacion);
+            $stmt->bind_param('ssss', $nombre, $email, $password_hash, $rol);
+            $mensaje = 'Usuario añadido correctamente';
+        }
+        
+        if ($stmt->execute()) {
+            $_SESSION['mensaje'] = $mensaje;
+            $_SESSION['mensaje_tipo'] = 'exito';
+            redirigir('admin.php?accion=usuarios');
+        } else {
+            $errores[] = 'Error al guardar el usuario: ' . $conexion->error;
+        }
+} elseif (isset($_POST['modificar_valoracion'])) {
+        // Procesar formulario de modificación de valoración
+        $valoracion_id = filter_var($_POST['valoracion_id'] ?? 0, FILTER_VALIDATE_INT);
+        $puntuacion = filter_var($_POST['puntuacion'] ?? 0, FILTER_VALIDATE_INT);
+        $comentario = limpiarDatos($_POST['comentario'] ?? '');
+        $usuario_id = $_SESSION['usuario_id'];
+        
+        // Validar datos
+        $errores = [];
+        
+        if (!$valoracion_id) {
+            $errores[] = 'ID de valoración no válido';
+        }
+        
+        if ($puntuacion < 1 || $puntuacion > 5) {
+            $errores[] = 'La puntuación debe estar entre 1 y 5';
+        }
+        
+        // Verificar que la valoración pertenece al usuario
+        if (empty($errores)) {
+            $query = "SELECT id FROM valoraciones WHERE id = ? AND usuario_id = ?";
+            $stmt = $conexion->prepare($query);
+            $stmt->bind_param('ii', $valoracion_id, $usuario_id);
             $stmt->execute();
             
-            if ($stmt->get_result()->num_rows > 0) {
-                $errores[] = 'El email ya está registrado';
+            if ($stmt->get_result()->num_rows === 0) {
+                $errores[] = 'No tienes permiso para modificar esta valoración';
             }
         }
         
-        // Si no hay errores, guardar en la base de datos
+        // Si no hay errores, actualizar la valoración
         if (empty($errores)) {
-            if ($id) {
-                // Actualizar usuario
-                if (!empty($password)) {
-                    // Si hay nueva contraseña
-                    $password_hash = encriptarPassword($password);
-                    $query = "UPDATE usuarios SET nombre = ?, email = ?, contraseña = ?, rol = ? WHERE id = ?";
-                    $stmt = $conexion->prepare($query);
-                    $stmt->bind_param('ssssi', $nombre, $email, $password_hash, $rol, $id);
-                } else {
-                    // Si no hay nueva contraseña
-                    $query = "UPDATE usuarios SET nombre = ?, email = ?, rol = ? WHERE id = ?";
-                    $stmt = $conexion->prepare($query);
-                    $stmt->bind_param('sssi', $nombre, $email, $rol, $id);
-                }
-                $mensaje = 'Usuario actualizado correctamente';
-            } else {
-                // Insertar nuevo usuario
-                $password_hash = encriptarPassword($password);
-                $query = "INSERT INTO usuarios (nombre, email, contraseña, rol) VALUES (?, ?, ?, ?)";
-                $stmt = $conexion->prepare($query);
-                $stmt->bind_param('ssss', $nombre, $email, $password_hash, $rol);
-                $mensaje = 'Usuario añadido correctamente';
-            }
+            $query = "UPDATE valoraciones SET puntuacion = ?, comentario = ? WHERE id = ? AND usuario_id = ?";
+            $stmt = $conexion->prepare($query);
+            $stmt->bind_param('isii', $puntuacion, $comentario, $valoracion_id, $usuario_id);
             
             if ($stmt->execute()) {
-                $_SESSION['mensaje'] = $mensaje;
+                $_SESSION['mensaje'] = 'Valoración actualizada correctamente';
                 $_SESSION['mensaje_tipo'] = 'exito';
-                redirigir('admin.php?accion=usuarios');
+                redirigir('perfil.php');
             } else {
-                $errores[] = 'Error al guardar el usuario: ' . $conexion->error;
+                $errores[] = 'Error al actualizar la valoración: ' . $conexion->error;
             }
         }
     }
 }
 
-// Procesar eliminación de películas o usuarios
+// Procesar eliminación de usuarios o valoraciones
 if (isset($_GET['eliminar'])) {
     $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
     $tipo = $_GET['eliminar'];
     
     if ($id) {
-        if ($tipo === 'pelicula') {
-            // Obtener imagen antes de eliminar
-            $query = "SELECT imagen FROM peliculas WHERE id = ?";
-            $stmt = $conexion->prepare($query);
-            $stmt->bind_param('i', $id);
-            $stmt->execute();
-            $imagen = $stmt->get_result()->fetch_assoc()['imagen'] ?? '';
-            
-            // Eliminar película
-            $query = "DELETE FROM peliculas WHERE id = ?";
-            $stmt = $conexion->prepare($query);
-            $stmt->bind_param('i', $id);
-            
-            if ($stmt->execute()) {
-                // Eliminar imagen si no es la default
-                if ($imagen && $imagen !== 'default.jpg') {
-                    $ruta_imagen = 'assets/img/peliculas/' . $imagen;
-                    if (file_exists($ruta_imagen)) {
-                        unlink($ruta_imagen);
-                    }
-                }
-                
-                $_SESSION['mensaje'] = 'Película eliminada correctamente';
-                $_SESSION['mensaje_tipo'] = 'exito';
-            } else {
-                $_SESSION['mensaje'] = 'Error al eliminar la película';
-                $_SESSION['mensaje_tipo'] = 'error';
-            }
-            
-            redirigir('admin.php?accion=peliculas');
-        } elseif ($tipo === 'usuario') {
+        if ($tipo === 'usuario') {
             // No permitir eliminar el propio usuario administrador
             if ($id == $_SESSION['usuario_id']) {
                 $_SESSION['mensaje'] = 'No puedes eliminar tu propio usuario';
@@ -241,6 +164,34 @@ if (isset($_GET['eliminar'])) {
             }
             
             redirigir('admin.php?accion=usuarios');
+        } elseif ($tipo === 'valoracion') {
+            // Verificar que la valoración pertenece al usuario
+            $usuario_id = $_SESSION['usuario_id'];
+            $query = "SELECT id FROM valoraciones WHERE id = ? AND usuario_id = ?";
+            $stmt = $conexion->prepare($query);
+            $stmt->bind_param('ii', $id, $usuario_id);
+            $stmt->execute();
+            
+            if ($stmt->get_result()->num_rows === 0) {
+                $_SESSION['mensaje'] = 'No tienes permiso para eliminar esta valoración';
+                $_SESSION['mensaje_tipo'] = 'error';
+                redirigir('perfil.php');
+            }
+            
+            // Eliminar valoración
+            $query = "DELETE FROM valoraciones WHERE id = ? AND usuario_id = ?";
+            $stmt = $conexion->prepare($query);
+            $stmt->bind_param('ii', $id, $usuario_id);
+            
+            if ($stmt->execute()) {
+                $_SESSION['mensaje'] = 'Valoración eliminada correctamente';
+                $_SESSION['mensaje_tipo'] = 'exito';
+            } else {
+                $_SESSION['mensaje'] = 'Error al eliminar la valoración';
+                $_SESSION['mensaje_tipo'] = 'error';
+            }
+            
+            redirigir('perfil.php');
         }
     }
 }
@@ -297,24 +248,6 @@ if (!$conexion || $conexion->connect_errno) {
                 <?php
                 // Cargar el contenido según la acción solicitada
                 switch ($accion) {
-                    case 'peliculas':
-                        include 'includes/admin/peliculas.php';
-                        break;
-                    case 'nueva_pelicula':
-                        include 'includes/admin/form_pelicula.php';
-                        break;
-                    case 'editar_pelicula':
-                        include 'includes/admin/form_pelicula.php';
-                        break;
-                    case 'usuarios':
-                        include 'includes/admin/usuarios.php';
-                        break;
-                    case 'nuevo_usuario':
-                        include 'includes/admin/form_usuario.php';
-                        break;
-                    case 'editar_usuario':
-                        include 'includes/admin/form_usuario.php';
-                        break;
                     case 'pedidos':
                         include 'includes/admin/pedidos.php';
                         break;

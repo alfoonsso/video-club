@@ -1,10 +1,11 @@
 .carrito-pagina {
     padding: 5rem 0;
+    height: 75vh; /* Para que haya scroll por defecto */
 }
 
 .titulo-pagina { 
     text-align: center;
-    margin-bottom: 3rem; /* O el margen que desees */
+    margin-bottom: 3rem;
 }
 
 .carrito-contenido {

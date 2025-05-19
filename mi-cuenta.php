@@ -114,7 +114,6 @@ require_once 'includes/header.php';
                 <div id="perfil" class="seccion-cuenta">
                     <div class="seccion-header">
                         <h2><i class="fas fa-user"></i> Mi Perfil</h2>
-                        <a href="editar-perfil.php" class="btn btn-secundario"><i class="fas fa-edit"></i> Editar Perfil</a>
                     </div>
                     
                     <div class="perfil-datos">

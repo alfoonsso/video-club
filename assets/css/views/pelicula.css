@@ -195,3 +195,46 @@
 .valoracion-comentario {
     margin-top: 1rem;
 }
+
+.mi-valoracion {
+    background-color: var(--fondo);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 8px var(--sombra);
+    margin-bottom: 2rem;
+}
+
+.mi-valoracion .valoracion-estrellas {
+    margin-bottom: 1rem;
+}
+
+.mi-valoracion .valoracion-estrellas .fa-star {
+    color: #ddd;
+    font-size: 1.8rem;
+    margin-right: 0.3rem;
+}
+
+.mi-valoracion .valoracion-estrellas .fa-star.activa {
+    color: #FFB900;
+}
+
+.mi-valoracion .valoracion-comentario {
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+#btn-editar-valoracion {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.acciones-form {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.acciones-form .btn-secundario {
+    margin-left: 0;
+}

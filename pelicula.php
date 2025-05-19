@@ -117,12 +117,20 @@ if ($resultado_valoraciones && $resultado_valoraciones->num_rows > 0) {
 // Verificar si el usuario ya ha valorado esta película
 if (estaAutenticado()) {
     $usuario_id = $_SESSION['usuario_id'];
-    $query = "SELECT id FROM valoraciones WHERE usuario_id = ? AND pelicula_id = ?";
+    $query = "SELECT id, puntuacion, comentario FROM valoraciones WHERE usuario_id = ? AND pelicula_id = ?";
     $stmt = $conexion->prepare($query);
     $stmt->bind_param('ii', $usuario_id, $id);
     $stmt->execute();
     $result = $stmt->get_result();
     $ya_valorado = ($result && $result->num_rows > 0);
+    
+    // Si ya ha valorado, obtener los datos de la valoración
+    if ($ya_valorado) {
+        $valoracion_usuario = $result->fetch_assoc();
+        $valoracion_id = $valoracion_usuario['id'];
+        $puntuacion = $valoracion_usuario['puntuacion'];
+        $comentario = $valoracion_usuario['comentario'];
+    }
 }
 
 // Calcular valoración promedio y número de valoraciones
@@ -226,10 +234,9 @@ $conexion->close();
         </div>
         
         <?php if(estaAutenticado()): ?>
-            <div class="valoracion-form-container">
-                <h2>Deja tu valoración</h2>
-                
+                <div class="valoracion-form-container">
                 <?php if(!$ya_valorado): ?>
+                    <h2>Deja tu valoración</h2>
                     <form class="valoracion-form" method="POST" action="pelicula.php?id=<?php echo $pelicula['id']; ?>">
                         <div class="campo">
                             <label for="puntuacion">Puntuación:</label>
@@ -249,7 +256,45 @@ $conexion->close();
                         <button type="submit" class="btn btn-primario">Enviar valoración</button>
                     </form>
                 <?php else: ?>
-                    <p class="ya-valorado">Ya has valorado esta película. Gracias por tu opinión.</p>
+                    <div id="valoracion-existente">
+                        <h2>Tu valoración</h2>
+                        <div class="mi-valoracion">
+                            <div class="valoracion-estrellas">
+                                <?php for($i = 1; $i <= 5; $i++): ?>
+                                    <i class="fas fa-star <?php echo $i <= $puntuacion ? 'activa' : ''; ?>"></i>
+                                <?php endfor; ?>
+                            </div>
+                            <p class="valoracion-comentario"><?php echo $comentario; ?></p>
+                            <button id="btn-editar-valoracion" class="btn btn-secundario">
+                                <i class="fas fa-edit"></i> Editar valoración
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="form-editar-valoracion" style="display: none;">
+                        <h2>Editar tu valoración</h2>
+                        <form class="valoracion-form" method="POST" action="pelicula.php?id=<?php echo $pelicula['id']; ?>">
+                            <div class="campo">
+                                <label for="puntuacion-edit">Puntuación:</label>
+                                <div class="rating-select">
+                                    <?php for($i = 5; $i >= 1; $i--): ?>
+                                        <input type="radio" id="star-edit<?php echo $i; ?>" name="puntuacion" value="<?php echo $i; ?>" <?php echo $puntuacion == $i ? 'checked' : ''; ?>>
+                                        <label for="star-edit<?php echo $i; ?>"><i class="fas fa-star"></i></label>
+                                    <?php endfor; ?>
+                                </div>
+                            </div>
+                            
+                            <div class="campo">
+                                <label for="comentario-edit">Comentario:</label>
+                                <textarea id="comentario-edit" name="comentario" placeholder="Escribe tu opinión..."><?php echo $comentario; ?></textarea>
+                            </div>
+                            
+                            <div class="acciones-form">
+                                <button type="submit" class="btn btn-primario">Actualizar valoración</button>
+                                <button type="button" id="btn-cancelar-edicion" class="btn btn-secundario">Cancelar</button>
+                            </div>
+                        </form>
+                    </div>
                 <?php endif; ?>
             </div>
         <?php endif; ?>
@@ -289,7 +334,7 @@ $conexion->close();
         if (botonAñadir) {
             botonAñadir.addEventListener('click', function() {
                 const peliculaId = this.getAttribute('data-id');
-                const cantidad = document.getElementById('cantidad').value;
+                const cantidad = 1;
                 
                 // Realizar petición AJAX para añadir la película al carrito
                 const formData = new FormData();
@@ -303,8 +348,6 @@ $conexion->close();
                 .then(response => response.json())
                 .then(data => {
                     if (data.exito) {
-                        mostrarNotificacion(`${cantidad} película(s) añadida(s) al carrito`, 'exito');
-                        
                         // Actualizar contador del carrito si existe
                         const contadorCarrito = document.querySelector('.contador-carrito');
                         if (contadorCarrito) {
@@ -320,47 +363,26 @@ $conexion->close();
                 });
             });
         }
+
+         // Elementos para editar valoración
+        const btnEditarValoracion = document.getElementById('btn-editar-valoracion');
+        const btnCancelarEdicion = document.getElementById('btn-cancelar-edicion');
+        const valoracionExistente = document.getElementById('valoracion-existente');
+        const formEditarValoracion = document.getElementById('form-editar-valoracion');
         
-        // Eliminar valoración (admin)
-        const botonesEliminar = document.querySelectorAll('.btn-eliminar-valoracion');
+        // Mostrar formulario de edición al hacer clic en el botón editar
+        if (btnEditarValoracion) {
+            btnEditarValoracion.addEventListener('click', function() {
+                valoracionExistente.style.display = 'none';
+                formEditarValoracion.style.display = 'block';
+            });
+        }
         
-        if (botonesEliminar.length > 0) {
-            botonesEliminar.forEach(boton => {
-                boton.addEventListener('click', function() {
-                    if (confirm('¿Estás seguro de que deseas eliminar esta valoración?')) {
-                        const valoracionId = this.getAttribute('data-id');
-                        
-                        // Realizar petición AJAX para eliminar la valoración
-                        const formData = new FormData();
-                        formData.append('valoracion_id', valoracionId);
-                        
-                        fetch('controllers/valoraciones.php?accion=eliminar', {
-                            method: 'POST',
-                            body: formData
-                        })
-                        .then(response => response.json())
-                        .then(data => {
-                            if (data.exito) {
-                                // Eliminar elemento del DOM
-                                this.closest('.valoracion').remove();
-                                mostrarNotificacion('Valoración eliminada correctamente', 'exito');
-                                
-                                // Si no hay más valoraciones, mostrar mensaje
-                                const valoraciones = document.querySelectorAll('.valoracion');
-                                if (valoraciones.length === 0) {
-                                    const contenedor = document.querySelector('.valoraciones-contenedor');
-                                    contenedor.innerHTML = '<p class="no-valoraciones">No hay valoraciones todavía. ¡Sé el primero en opinar!</p>';
-                                }
-                            } else {
-                                mostrarNotificacion(data.mensaje, 'error');
-                            }
-                        })
-                        .catch(error => {
-                            mostrarNotificacion('Error al eliminar la valoración', 'error');
-                            console.error('Error:', error);
-                        });
-                    }
-                });
+        // Ocultar formulario de edición al hacer clic en cancelar
+        if (btnCancelarEdicion) {
+            btnCancelarEdicion.addEventListener('click', function() {
+                formEditarValoracion.style.display = 'none';
+                valoracionExistente.style.display = 'block';
             });
         }
         

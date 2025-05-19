@@ -52,6 +52,7 @@ if (estaAutenticado()) {
     <link rel="stylesheet" href="assets/css/estilos.css">
     <link rel="stylesheet" href="assets/css/header.css">
     <link rel="stylesheet" href="assets/css/footer.css">
+    <link rel="stylesheet" href="assets/css/cookies.css">
     <link rel="stylesheet" href="assets/css/views/<?php echo $vista_actual; ?>.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,8 +65,7 @@ if (estaAutenticado()) {
     <?php if ($vista_actual === 'pelicula'): ?>
     <script src="assets/js/modules/valoraciones.js" defer></script>
     <?php endif; ?>
-    <!-- CDN de Tailwind -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="assets/js/modules/cookies.js" defer></script>
 
     <!-- Token CSRF para formularios -->
     <?php if (!isset($_SESSION['csrf_token'])): ?>
@@ -95,26 +95,33 @@ if (estaAutenticado()) {
                         <?php if(estaAutenticado()): ?>
                             <a href="carrito.php" class="btn-carrito">
                                 <i class="fas fa-shopping-cart"></i>
-                                <span class="contador-carrito"></span>
                                 <?php
                                 // Obtener total de items en el carrito
-                                $conexion_header = conectarDB();
-                                $usuario_id = $_SESSION['usuario_id'];
-                                $query = "SELECT SUM(cantidad) as total FROM carrito WHERE usuario_id = ?";
-                                $stmt = $conexion_header->prepare($query);
-                                $stmt->bind_param('i', $usuario_id);
-                                $stmt->execute();
-                                $resultado = $stmt->get_result();
-                                $total_items = 0;
+                                $conexion_header_for_icon = conectarDB();
+                                $usuario_id_for_icon = $_SESSION['usuario_id'];
+                                $query_icon = "SELECT SUM(cantidad) as total FROM carrito WHERE usuario_id = ?";
+                                $stmt_icon = $conexion_header_for_icon->prepare($query_icon);
+                                $stmt_icon->bind_param('i', $usuario_id_for_icon);
+                                $stmt_icon->execute();
+                                $resultado_icon = $stmt_icon->get_result();
+                                $total_items_for_icon = 0;
                                 
-                                if ($resultado && $resultado->num_rows > 0) {
-                                    $row = $resultado->fetch_assoc();
-                                    $total_items = (int) $row['total'];
+                                if ($resultado_icon && $resultado_icon->num_rows > 0) {
+                                    $row_icon = $resultado_icon->fetch_assoc();
+                                    $total_items_for_icon = (int) $row_icon['total'];
                                 }
                                 
-                                if ($total_items > 0):
+                                if ($stmt_icon) {
+                                    $stmt_icon->close();
+                                }
+                                if ($conexion_header_for_icon) {
+                                    $conexion_header_for_icon->close();
+                                }
+
+                                // Mostrar contador solo si hay items en el carrito
+                                if ($total_items_for_icon > 0):
                                 ?>
-                                    <span class="contador-carrito"><?php echo $total_items; ?></span>
+                                    <span class="contador-carrito"><?php echo $total_items_for_icon;?></span>
                                 <?php endif; ?>
                             </a>
                             <div class="usuario-menu">
