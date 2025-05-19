@@ -1,5 +1,6 @@
 # Archivos de configuración que puedan contener credenciales
-/config/config.php
+/config/database.php
+/config/stripe.php
 .env
 
 # Claves de API y credenciales de servicios
