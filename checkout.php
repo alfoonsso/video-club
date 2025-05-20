@@ -54,7 +54,7 @@ $conexion->close();
             <div class="checkout-formulario">
                 <h2>Datos de Envío</h2>
                 
-                <form id="checkout-form" class="formulario">
+                <form id="checkout-form" class="formulario" style="margin-left: 0;">
                     <fieldset>
                         <legend>Información Personal</legend>
                         
@@ -166,7 +166,7 @@ $conexion->close();
                     </div>
                 </div>
                 
-                <!-- Método de Pago (Movido del formulario principal) -->
+                <!-- Método de Pago -->
                 <div class="resumen-pago">
                     <h3>Método de Pago</h3>
                     
@@ -192,6 +192,8 @@ $conexion->close();
                         <!-- Usado para mostrar errores del formulario -->
                         <div id="card-errors" class="stripe-errors" role="alert"></div>
                         
+                        <p style="font-weight: 50;"><i>4242 4242 4242 4242 Nº de prueba. Fecha y código cualesquiera.</i></p>
+
                         <div class="tarjeta-info">
                             <div class="tarjeta-seguridad">
                                 <i class="fas fa-lock"></i> Tus datos están protegidos con encriptación SSL
