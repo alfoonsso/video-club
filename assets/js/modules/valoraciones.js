@@ -1,13 +1,9 @@
-/**
- * Módulo para gestionar las valoraciones de películas
- */
+// Este módulo se encarga de las valoraciones de las películas
 document.addEventListener('DOMContentLoaded', function() {
     iniciarValoraciones();
 });
 
-/**
- * Función para inicializar las valoraciones
- */
+// Función para inicializar las valoraciones
 function iniciarValoraciones() {
     const formValoracion = document.getElementById('valoracion-form');
     
@@ -51,13 +47,10 @@ function iniciarValoraciones() {
         });
     }
     
-    // Inicializar estrellas interactivas
     inicializarEstrellasInteractivas();
 }
 
-/**
- * Función para inicializar las estrellas interactivas
- */
+// Función para inicializar las estrellas interactivas
 function inicializarEstrellasInteractivas() {
     const contenedorEstrellas = document.querySelector('.estrellas-valoracion');
     
@@ -68,7 +61,6 @@ function inicializarEstrellasInteractivas() {
         estrellas.forEach((estrella, index) => {
             // Evento al pasar el mouse
             estrella.addEventListener('mouseover', () => {
-                // Iluminar estrellas hasta la actual
                 for (let i = 0; i <= index; i++) {
                     estrellas[i].classList.add('activa');
                 }
@@ -76,7 +68,6 @@ function inicializarEstrellasInteractivas() {
             
             // Evento al quitar el mouse
             estrella.addEventListener('mouseout', () => {
-                // Restaurar estado basado en la valoración seleccionada
                 const valorSeleccionado = parseInt(inputValoracion.value) || 0;
                 
                 estrellas.forEach((e, i) => {
@@ -107,9 +98,7 @@ function inicializarEstrellasInteractivas() {
     }
 }
 
-/**
- * Función para mostrar notificaciones
- */
+// Función para mostrar notificaciones
 function mostrarNotificacion(mensaje, tipo = 'info') {
     // Crear elemento de notificación
     const notificacion = document.createElement('div');

@@ -1,7 +1,5 @@
 <?php
-/**
- * Controlador para gestionar las valoraciones de películas
- */
+// Controlador para gestionar las valoraciones de películas
 
 require_once '../config/database.php';
 require_once '../includes/funciones.php';
@@ -44,9 +42,6 @@ switch ($accion) {
 // Cerrar conexión
 $conexion->close();
 
-/**
- * Validar datos de valoración
- */
 function validarDatosValoracion($datos) {
     $pelicula_id = filter_var($datos['pelicula_id'] ?? 0, FILTER_VALIDATE_INT);
     $puntuacion = filter_var($datos['puntuacion'] ?? 5, FILTER_VALIDATE_INT, [
@@ -65,9 +60,6 @@ function validarDatosValoracion($datos) {
     ];
 }
 
-/**
- * Verificar si la película existe
- */
 function verificarPeliculaExiste($conexion, $pelicula_id) {
     $query = "SELECT id FROM peliculas WHERE id = ?";
     $stmt = $conexion->prepare($query);
@@ -80,9 +72,6 @@ function verificarPeliculaExiste($conexion, $pelicula_id) {
     }
 }
 
-/**
- * Obtener datos del usuario
- */
 function obtenerDatosUsuario($conexion, $usuario_id) {
     $query = "SELECT nombre FROM usuarios WHERE id = ?";
     $stmt = $conexion->prepare($query);
@@ -91,9 +80,6 @@ function obtenerDatosUsuario($conexion, $usuario_id) {
     return $stmt->get_result()->fetch_assoc();
 }
 
-/**
- * Guardar o actualizar una valoración
- */
 function guardarValoracion($conexion, $usuario_id, $pelicula_id, $puntuacion, $comentario) {
     $query = "INSERT INTO valoraciones (usuario_id, pelicula_id, puntuacion, comentario) 
               VALUES (?, ?, ?, ?) 
@@ -107,9 +93,6 @@ function guardarValoracion($conexion, $usuario_id, $pelicula_id, $puntuacion, $c
     return $stmt->execute();
 }
 
-/**
- * Agregar una valoración a una película
- */
 function agregarValoracion($conexion, $usuario_id) {
     try {
         $datos = validarDatosValoracion($_POST);
@@ -143,9 +126,6 @@ function agregarValoracion($conexion, $usuario_id) {
     }
 }
 
-/**
- * Eliminar una valoración
- */
 function eliminarValoracion($conexion) {
     // Verificar si el usuario es administrador
     if (!esAdmin()) {

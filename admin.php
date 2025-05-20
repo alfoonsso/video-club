@@ -19,14 +19,12 @@ $conexion = conectarDB();
 
 // Procesar el formulario para usuarios
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Procesar formulario de usuario
     $id = isset($_POST['id']) ? filter_var($_POST['id'], FILTER_VALIDATE_INT) : null;
     $nombre = limpiarDatos($_POST['nombre'] ?? '');
     $email = limpiarDatos($_POST['email'] ?? '');
     $password = $_POST['password'] ?? '';
     $rol = $_POST['rol'] ?? 'cliente';
     
-    // Validar datos
     $errores = [];
     
     if (empty($nombre)) {
@@ -136,70 +134,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// Procesar eliminación de usuarios o valoraciones
-if (isset($_GET['eliminar'])) {
-    $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
-    $tipo = $_GET['eliminar'];
-    
-    if ($id) {
-        if ($tipo === 'usuario') {
-            // No permitir eliminar el propio usuario administrador
-            if ($id == $_SESSION['usuario_id']) {
-                $_SESSION['mensaje'] = 'No puedes eliminar tu propio usuario';
-                $_SESSION['mensaje_tipo'] = 'error';
-                redirigir('admin.php?accion=usuarios');
-            }
-            
-            // Eliminar usuario
-            $query = "DELETE FROM usuarios WHERE id = ?";
-            $stmt = $conexion->prepare($query);
-            $stmt->bind_param('i', $id);
-            
-            if ($stmt->execute()) {
-                $_SESSION['mensaje'] = 'Usuario eliminado correctamente';
-                $_SESSION['mensaje_tipo'] = 'exito';
-            } else {
-                $_SESSION['mensaje'] = 'Error al eliminar el usuario';
-                $_SESSION['mensaje_tipo'] = 'error';
-            }
-            
-            redirigir('admin.php?accion=usuarios');
-        } elseif ($tipo === 'valoracion') {
-            // Verificar que la valoración pertenece al usuario
-            $usuario_id = $_SESSION['usuario_id'];
-            $query = "SELECT id FROM valoraciones WHERE id = ? AND usuario_id = ?";
-            $stmt = $conexion->prepare($query);
-            $stmt->bind_param('ii', $id, $usuario_id);
-            $stmt->execute();
-            
-            if ($stmt->get_result()->num_rows === 0) {
-                $_SESSION['mensaje'] = 'No tienes permiso para eliminar esta valoración';
-                $_SESSION['mensaje_tipo'] = 'error';
-                redirigir('perfil.php');
-            }
-            
-            // Eliminar valoración
-            $query = "DELETE FROM valoraciones WHERE id = ? AND usuario_id = ?";
-            $stmt = $conexion->prepare($query);
-            $stmt->bind_param('ii', $id, $usuario_id);
-            
-            if ($stmt->execute()) {
-                $_SESSION['mensaje'] = 'Valoración eliminada correctamente';
-                $_SESSION['mensaje_tipo'] = 'exito';
-            } else {
-                $_SESSION['mensaje'] = 'Error al eliminar la valoración';
-                $_SESSION['mensaje_tipo'] = 'error';
-            }
-            
-            redirigir('perfil.php');
-        }
-    }
-}
-
 // Incluir el header 
 require_once 'includes/header.php';
 
-// La conexión podría haberse cerrado en header.php, asegurémonos de que esté abierta
 if (!$conexion || $conexion->connect_errno) {
     $conexion = conectarDB();
 }

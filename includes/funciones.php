@@ -1,7 +1,5 @@
 <?php
-/**
- * Funciones comunes para la aplicación
- */
+// Funciones comunes para la aplicación
 
 // Iniciar sesión si no está iniciada
 function iniciarSesion() {
@@ -147,11 +145,7 @@ function validarEmail($email) {
     return filter_var($email, FILTER_VALIDATE_EMAIL);
 }
 
-/**
- * Formatea una fecha en formato legible en español
- * @param string $fecha Fecha en formato database
- * @return string Fecha formateada
- */
+// Formatea una fecha en formato legible en español
 function formatearFecha($fecha) {
     $timestamp = strtotime($fecha);
     $meses = [
@@ -166,9 +160,7 @@ function formatearFecha($fecha) {
     return "$dia de $mes de $anio";
 }
 
-/**
- * Genera un token CSRF si no existe
- */
+// Genera un token CSRF si no existe
 function generarTokenCSRF() {
     if (!isset($_SESSION['csrf_token'])) {
         $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
@@ -176,9 +168,7 @@ function generarTokenCSRF() {
     return $_SESSION['csrf_token'];
 }
 
-/**
- * Verifica si el token CSRF es válido
- */
+// Verifica si el token CSRF es válido
 function verificarTokenCSRF($token) {
     return isset($_SESSION['csrf_token']) && $_SESSION['csrf_token'] === $token;
 }

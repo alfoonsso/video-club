@@ -1,6 +1,4 @@
-/**
- * Módulo para gestionar las funcionalidades del carrito
- */
+// Módulo para gestionar las funcionalidades del carrito
 document.addEventListener('DOMContentLoaded', function() {
     // Botones de agregar al carrito
     const botonesAgregar = document.querySelectorAll('.agregar-carrito');
@@ -27,9 +25,7 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-/**
- * Función para agregar un producto al carrito
- */
+// Función para agregar un producto al carrito
 function agregarAlCarrito(e) {
     e.preventDefault();
     const peliculaId = this.dataset.id;
@@ -65,9 +61,7 @@ function agregarAlCarrito(e) {
     });
 }
 
-/**
- * Función para actualizar la cantidad de un producto en el carrito
- */
+// Función para actualizar la cantidad de un producto en el carrito
 function actualizarCantidad(e) {
     e.preventDefault();
     const itemId = this.dataset.id;
@@ -110,9 +104,7 @@ function actualizarCantidad(e) {
     });
 }
 
-/**
- * Función para eliminar un producto del carrito
- */
+// Función para eliminar un producto del carrito
 function eliminarDelCarrito(e) {
     e.preventDefault();
     const itemId = this.dataset.id;
@@ -171,9 +163,7 @@ function eliminarDelCarrito(e) {
     }
 }
 
-/**
- * Función para actualizar el contador del carrito
- */
+// Función para actualizar el contador del carrito
 function actualizarContadorCarrito(total) {
     const contador = document.querySelector('.contador-carrito');
     if (contador) {
@@ -186,9 +176,7 @@ function actualizarContadorCarrito(total) {
     }
 }
 
-/**
- * Función para mostrar notificaciones
- */
+// Función para mostrar notificaciones
 function mostrarNotificacion(mensaje, tipo = 'exito') {
     const contenedor = document.querySelector('.alerta-container');
     

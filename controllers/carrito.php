@@ -1,8 +1,5 @@
 <?php
-/**
- * Controlador para gestionar el carrito de compras
- */
-
+// Controlador para gestionar el carrito de compras
 require_once '../config/database.php';
 require_once '../includes/funciones.php';
 
@@ -47,9 +44,7 @@ switch ($accion) {
 // Cerrar conexión
 $conexion->close();
 
-/**
- * Agregar un producto al carrito
- */
+// Agregar un producto al carrito
 function agregarAlCarrito($conexion, $usuario_id) {
     // Obtener datos del formulario
     $pelicula_id = filter_var($_POST['pelicula_id'] ?? 0, FILTER_VALIDATE_INT);

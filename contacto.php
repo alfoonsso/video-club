@@ -236,9 +236,7 @@ require_once 'includes/header.php';
                 mensaje: formData.get('mensaje')
             };
             
-            // Simulación de envío (en un caso real, se enviaría a un controlador PHP)
             setTimeout(() => {
-                // Simulamos una respuesta exitosa
                 respuestaContacto.classList.add('alerta-exito');
                 respuestaContacto.textContent = 'Mensaje enviado correctamente. Nos pondremos en contacto contigo pronto.';
                 

@@ -132,9 +132,9 @@ $conexion->close();
                     
                     // Aplicamos la operación según el botón pulsado
                     if (accion === 'incrementar') {
-                        cantidad = cantidad + 1; // Incrementamos exactamente en 1
+                        cantidad = cantidad + 1; // Incrementamos en 1
                     } else if (accion === 'decrementar' && cantidad > 1) {
-                        cantidad = cantidad - 1; // Decrementamos exactamente en 1
+                        cantidad = cantidad - 1; // Decrementamos en 1
                     }
                     
                     // Asignamos la nueva cantidad al input

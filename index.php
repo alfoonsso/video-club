@@ -166,10 +166,8 @@ $conexion->close();
                 e.preventDefault();
                 const peliculaId = this.getAttribute('data-id');
                 
-                // Aquí puedes implementar la lógica para añadir al carrito usando fetch
                 console.log('Añadir película ID: ' + peliculaId);
                 
-                // Ejemplo de petición fetch
                 fetch('controllers/carrito.php?accion=agregar', {
                     method: 'POST',
                     headers: {

@@ -1,7 +1,5 @@
 <?php
-/**
- * Controlador para gestionar los pedidos
- */
+// Controlador para gestionar los pedidos
 
 require_once '../config/database.php';
 require_once '../includes/funciones.php';
@@ -47,9 +45,6 @@ switch ($accion) {
 // Cerrar conexión
 $conexion->close();
 
-/**
- * Crear un nuevo pedido
- */
 function crearPedido($conexion, $usuario_id) {
         $conexion->begin_transaction();
     
@@ -108,9 +103,6 @@ echo json_encode(['exito' => true, 'pedido_id' => $pedido_id]);
     }
 }
 
-/**
- * Obtener detalles de un pedido
- */
 function obtenerDetallesPedido($conexion, $usuario_id) {
     // Obtener ID del pedido
     $pedido_id = filter_var($_GET['pedido_id'] ?? 0, FILTER_VALIDATE_INT);
@@ -170,9 +162,6 @@ function obtenerDetallesPedido($conexion, $usuario_id) {
     ]);
 }
 
-/**
- * Listar todos los pedidos (solo admin)
- */
 function listarPedidos($conexion, $usuario_id) {
     // Verificar si es admin
     if (!esAdmin()) {

@@ -1,7 +1,5 @@
 <?php
-/**
- * Controlador para gestionar pagos con Stripe
- */
+// Controlador para gestionar pagos con Stripe
 
 require_once '../config/database.php';
 require_once '../includes/funciones.php';
@@ -42,9 +40,7 @@ switch ($accion) {
 // Cerrar conexión
 $conexion->close();
 
-/**
- * Procesar el pago con Stripe
- */
+// Procesar el pago con Stripe
 function procesarPago($conexion, $usuario_id) {
     try {
         $datos_envio = validarDatosEnvio($_POST);
@@ -119,9 +115,6 @@ function manejarErrorPago($mensaje) {
     redirigir('../checkout.php');
 }
 
-/**
- * Crear un pedido
- */
 function crearPedido($conexion, $usuario_id, $items, $total, $datos) {
     $conexion->begin_transaction();
     
@@ -156,9 +149,6 @@ function crearPedido($conexion, $usuario_id, $items, $total, $datos) {
     }
 }
 
-/**
- * Insertar detalles del pedido
- */
 function insertarDetallePedido($conexion, $pedido_id, $item) {
     $query = "INSERT INTO detalle_pedido (pedido_id, pelicula_id, cantidad, precio_unitario) 
               VALUES (?, ?, ?, ?)";
@@ -168,9 +158,6 @@ function insertarDetallePedido($conexion, $pedido_id, $item) {
     $stmt->execute();
 }
 
-/**
- * Actualizar el stock de las películas
- */
 function actualizarStock($conexion, $item) {
     $query = "UPDATE peliculas SET stock = stock - ? WHERE id = ?";
     $stmt = $conexion->prepare($query);
@@ -178,9 +165,6 @@ function actualizarStock($conexion, $item) {
     $stmt->execute();
 }
 
-/**
- * Registrar el pago
- */
 function registrarPago($conexion, $pedido_id, $stripe_id, $total) {
     $query = "INSERT INTO pagos (pedido_id, stripe_id, total_pago, estado) 
               VALUES (?, ?, ?, 'completado')";
@@ -189,9 +173,6 @@ function registrarPago($conexion, $pedido_id, $stripe_id, $total) {
     $stmt->execute();
 }
 
-/**
- * Vaciar el carrito del usuario
- */
 function vaciarCarrito($conexion, $usuario_id) {
     $query = "DELETE FROM carrito WHERE usuario_id = ?";
     $stmt = $conexion->prepare($query);
@@ -199,9 +180,6 @@ function vaciarCarrito($conexion, $usuario_id) {
     $stmt->execute();
 }
 
-/**
- * Obtener datos del usuario
- */
 function obtenerDatosUsuario($conexion, $usuario_id) {
     $query = "SELECT nombre, email FROM usuarios WHERE id = ?";
     $stmt = $conexion->prepare($query);
@@ -210,9 +188,6 @@ function obtenerDatosUsuario($conexion, $usuario_id) {
     return $stmt->get_result()->fetch_assoc();
 }
 
-/**
- * Obtener los items del carrito
- */
 function obtenerItemsCarrito($conexion, $usuario_id) {
     $query = "SELECT c.*, p.precio, p.titulo 
               FROM carrito c 
@@ -242,9 +217,6 @@ function obtenerItemsCarrito($conexion, $usuario_id) {
     return $items;
 }
 
-/**
- * Calcular el total del carrito
- */
 function calcularTotal($items) {
     return array_reduce($items, fn($total, $item) => $total + $item['subtotal'], 0);
 }

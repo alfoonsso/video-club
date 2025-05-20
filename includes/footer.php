@@ -1,4 +1,4 @@
-    </div><!-- fin .contenido-principal -->
+    </div>
 
     <footer class="site-footer">
         <div class="contenedor">

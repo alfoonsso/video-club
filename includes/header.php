@@ -1,5 +1,4 @@
 <?php
-// Este archivo no debe tener salida antes de iniciar la sesión
 require_once 'config/database.php';
 require_once 'includes/funciones.php';
 
@@ -11,7 +10,6 @@ $vista_actual = obtenerVistaActual();
 
 // Actualizar contador del carrito solo cuando sea necesario
 if (estaAutenticado()) {
-    // Verificar si necesitamos actualizar el contador del carrito
     $actualizar_carrito = false;
     
     // Actualizar contador si no existe en sesión o si venimos de una acción que modifica el carrito
@@ -42,7 +40,7 @@ if (estaAutenticado()) {
         $conexion_header->close();
     }
 }
-// A partir de aquí puede haber salida HTML
+
 ?><!DOCTYPE html>
 <html lang="es">
 <head>
