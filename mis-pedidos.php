@@ -8,13 +8,28 @@ if (!estaAutenticado()) {
     redirigir('login.php');
 }
 
+// Configuración de paginación
+$pagina_actual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
+$resultados_por_pagina = 10;
+$offset = ($pagina_actual - 1) * $resultados_por_pagina;
+
 // Obtener los pedidos del usuario
 $conexion = conectarDB();
 $usuario_id = $_SESSION['usuario_id'];
 
-$query = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha DESC";
+// Contar total de pedidos para la paginación
+$query_total = "SELECT COUNT(*) as total FROM pedidos WHERE usuario_id = ?";
+$stmt_total = $conexion->prepare($query_total);
+$stmt_total->bind_param('i', $usuario_id);
+$stmt_total->execute();
+$resultado_total = $stmt_total->get_result();
+$total_pedidos = $resultado_total->fetch_assoc()['total'];
+$total_paginas = ceil($total_pedidos / $resultados_por_pagina);
+
+// Obtener los pedidos con paginación
+$query = "SELECT * FROM pedidos WHERE usuario_id = ? ORDER BY fecha DESC LIMIT ? OFFSET ?";
 $stmt = $conexion->prepare($query);
-$stmt->bind_param('i', $usuario_id);
+$stmt->bind_param('iii', $usuario_id, $resultados_por_pagina, $offset);
 $stmt->execute();
 $resultado = $stmt->get_result();
 $pedidos = [];
@@ -32,7 +47,11 @@ $conexion->close();
 <section class="pedidos-pagina">
     <div class="contenedor">  
     <h1 class="titulo-pagina">Mis Pedidos</h1>
-        
+        <?php if ($total_paginas > 1 && !empty($pedidos)): ?>
+            <div class="paginacion paginacion-superior">
+                <?php echo generarPaginacion($pagina_actual, $total_paginas, [], 'mis-pedidos.php'); ?>
+            </div>
+        <?php endif; ?>
         
         <?php if (!empty($pedidos)): ?>
             <div class="pedidos-lista">
@@ -81,6 +100,11 @@ $conexion->close();
                     </div>
                 <?php endforeach; ?>
             </div>
+            <?php if ($total_paginas > 1): ?>
+                <div class="paginacion">
+                    <?php echo generarPaginacion($pagina_actual, $total_paginas, [], 'mis-pedidos.php'); ?>
+                </div>
+            <?php endif; ?>
         <?php else: ?>
             <div class="sin-pedidos">
                 <p>No tienes pedidos realizados todavía.</p>
