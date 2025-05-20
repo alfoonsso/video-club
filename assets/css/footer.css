@@ -18,6 +18,17 @@
     min-width: 200px;
 }
 
+.footer-logo h2 {
+    font-size: 2.6rem; /* Ligeramente más grande para destacar */
+    color: var(--blanco);
+    margin-bottom: 1rem;
+    font-weight: 700; /* Un poco más de peso */
+}
+
+.footer-logo h2 span {
+    color: var(--acento); /* Color de acento para 'Club' */
+}
+
 .footer-item h3 {
     color: var(--blanco);
     font-weight: 600;
@@ -26,19 +37,23 @@
 }
 
 .footer-item p {
-    margin-bottom: 0.5rem;
+    margin-bottom: 0.75rem; /* Ajuste para consistencia */
     font-size: 1.5rem;
+    line-height: 1.65; /* Mejora de legibilidad */
 }
 
 .footer-links ul {
     list-style: none;
     padding: 0;
-    
-    gap: 0.8rem;
+    /* El gap se aplica si ul es flex/grid, si no, el margen en li lo maneja */
 }
 
 .footer-links ul li {
-    margin-right: 1rem;
+    margin-bottom: 0.8rem; /* Espacio entre elementos de la lista */
+}
+
+.footer-links ul li a { /* Aplicar line-height al enlace directamente */
+    line-height: 1.6;
 }
 
 .footer-item a {
@@ -68,13 +83,19 @@
         flex-direction: column;
         gap: 1.5rem;
     }
+
+    .footer-logo h2 {
+        font-size: 2.2rem; /* Ajustar tamaño del logo para móviles */
+    }
     
     .footer-links ul {
+        display: flex; /* Asegurar que flex-direction funcione */
         flex-direction: column;
-        gap: 0.5rem;
+        gap: 0.5rem; /* El gap manejará el espaciado vertical aquí */
     }
     
     .footer-links ul li {
         margin-right: 0;
+        margin-bottom: 0; /* El gap de la ul se encarga en móvil */
     }
 }
