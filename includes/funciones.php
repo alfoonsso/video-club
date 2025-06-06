@@ -78,44 +78,42 @@ function validarDatos($datos, $campos_requeridos) {
 }
 
 // Añadir función para la paginación
-function generarPaginacion($pagina_actual, $total_paginas, $params = [], $base_url = 'catalogo.php') {
-    if ($total_paginas <= 1) return '';
-
-    // Construir parámetros de URL
-    $url_params = '';
-    if (!empty($params)) {
-        $url_params = '&' . http_build_query($params);
+function generarPaginacion($pagina_actual, $total_paginas, array $additional_params = [], $script_name = null, $page_param_name = 'pagina', $rango = 2) {
+    if ($total_paginas <= 1) {
+        return '';
     }
 
     $html = '<div class="paginacion">';
 
-    // Primera página y anterior
+    // Determinar el script base si no se proporciona
+    if ($script_name === null) {
+        $script_name = basename($_SERVER['PHP_SELF']);
+    }
+
+    // Asegurarse de que el page_param_name no esté en additional_params para evitar duplicados
+    unset($additional_params[$page_param_name]); 
+    $query_string = http_build_query($additional_params);
+    $base_url = $script_name . '?' . (!empty($query_string) ? $query_string . '&' : '');
+
+    // Botón Primera y Anterior
     if ($pagina_actual > 1) {
-        $html .= sprintf(
-            '<a href="%s?pagina=1%s" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
-             <a href="%s?pagina=%d%s" class="btn-pagina"><i class="fas fa-angle-left"></i></a>',
-            $base_url, $url_params,
-            $base_url, ($pagina_actual - 1), $url_params
-        );
+        $html .= '<a href="' . htmlspecialchars($base_url . $page_param_name . '=1') . '" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>';
+        $html .= '<a href="' . htmlspecialchars($base_url . $page_param_name . '=' . ($pagina_actual - 1)) . '" class="btn-pagina"><i class="fas fa-angle-left"></i></a>';
     }
 
-    // Páginas numeradas
-    for ($i = max(1, $pagina_actual - 2); $i <= min($total_paginas, $pagina_actual + 2); $i++) {
-        $class = ($i === $pagina_actual) ? 'btn-pagina activa' : 'btn-pagina';
-        $html .= sprintf(
-            '<a href="%s?pagina=%d%s" class="%s">%d</a>',
-            $base_url, $i, $url_params, $class, $i
-        );
+    // Números de página
+    for ($i = max(1, $pagina_actual - $rango); $i <= min($total_paginas, $pagina_actual + $rango); $i++) {
+        if ($i == $pagina_actual) {
+            $html .= '<a href="#" class="btn-pagina activa" onclick="event.preventDefault();">' . $i . '</a>';
+        } else {
+            $html .= '<a href="' . htmlspecialchars($base_url . $page_param_name . '=' . $i) . '" class="btn-pagina">' . $i . '</a>';
+        }
     }
 
-    // Siguiente y última página
+    // Botón Siguiente y Última
     if ($pagina_actual < $total_paginas) {
-        $html .= sprintf(
-            '<a href="%s?pagina=%d%s" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
-             <a href="%s?pagina=%d%s" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>',
-            $base_url, ($pagina_actual + 1), $url_params,
-            $base_url, $total_paginas, $url_params
-        );
+        $html .= '<a href="' . htmlspecialchars($base_url . $page_param_name . '=' . ($pagina_actual + 1)) . '" class="btn-pagina"><i class="fas fa-angle-right"></i></a>';
+        $html .= '<a href="' . htmlspecialchars($base_url . $page_param_name . '=' . $total_paginas) . '" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>';
     }
 
     $html .= '</div>';

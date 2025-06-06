@@ -91,8 +91,8 @@ $conexion->close();
                                 id="direccion" 
                                 name="direccion" 
                                 placeholder="Calle, número" 
-                                required
-                            >
+                                required 
+                            > <!-- Obligatorio -->
                         </div>
                         
                         <div class="campo">
@@ -182,7 +182,6 @@ $conexion->close();
                                 <i class="fab fa-cc-visa"></i>
                                 <i class="fab fa-cc-mastercard"></i>
                                 <i class="fab fa-cc-amex"></i>
-                                <i class="fab fa-cc-discover"></i>
                             </div>
                         </div>
                         
@@ -198,7 +197,6 @@ $conexion->close();
                             <div class="tarjeta-seguridad">
                                 <i class="fas fa-lock"></i> Tus datos están protegidos con encriptación SSL
                             </div>
-                            <!-- Para pruebas, usa el número: 4242 4242 4242 4242 -->
                         </div>
                     </div>
                 </div>

@@ -51,7 +51,7 @@ function procesarPago($conexion, $usuario_id) {
         $stripe_token = validarStripeToken($_POST);
         $charge = realizarCargoStripe([
             'amount' => (int)($total * 100),
-            'currency' => STRIPE_CURRENCY,
+            'currency' => STRIPE_CURRENCY, // Constante definida en config/stripe.php
             'source' => $stripe_token,
             'receipt_email' => $usuario['email'],
             'description' => "Pedido VideoClub Online - " . count($items) . " películas",

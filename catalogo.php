@@ -226,6 +226,7 @@ $conexion->close();
 
 <script>
     document.addEventListener('DOMContentLoaded', function() {
+        iniciarFiltros(); // Inicializar filtros
         // Añadir películas al carrito
         const botonesAgregar = document.querySelectorAll('.añadir-carrito');
         
@@ -245,24 +246,35 @@ $conexion->close();
                 .then(response => response.json())
                 .then(data => {
                     if (data.exito) {
-                        // Mostrar notificación
-                        mostrarNotificacion('Película añadida al carrito', 'exito');
-                        
                         // Actualizar contador del carrito si existe
                         const contadorCarrito = document.querySelector('.contador-carrito');
                         if (contadorCarrito) {
                             contadorCarrito.textContent = data.total_items;
                         }
-                        // Recargar la página para mostrar la notificación
-                        location.reload();
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    location.reload();
                 });
             });
         });
+
+        // Función para inicializar los filtros de búsqueda
+        function iniciarFiltros() {
+            const filtroForm = document.getElementById('filtro-form');
+            
+            if (filtroForm) {
+                filtroForm.addEventListener('submit', function(event) {
+                    event.preventDefault();
+                    
+                    const formData = new FormData(this);
+                    const params = new URLSearchParams(formData);
+                    
+                    // Redirigir a la página de catálogo con los filtros
+                    window.location.href = `catalogo.php?${params.toString()}`;
+                });
+            }
+        }
 
         function limpiarFiltros() {
             // Limpiar inputs
@@ -283,28 +295,6 @@ $conexion->close();
 
         // Asignar el evento al botón
         document.getElementById('limpiar-filtros').addEventListener('click', limpiarFiltros);
-                
-        // Función para mostrar notificaciones
-        function mostrarNotificacion(mensaje, tipo) {
-            const notificacion = document.createElement('div');
-            notificacion.className = `notificacion ${tipo}`;
-            notificacion.innerHTML = mensaje;
-            
-            document.body.appendChild(notificacion);
-            
-            // Mostrar notificación
-            setTimeout(() => {
-                notificacion.classList.add('mostrar');
-            }, 100);
-            
-            // Ocultar y eliminar notificación
-            setTimeout(() => {
-                notificacion.classList.remove('mostrar');
-                setTimeout(() => {
-                    document.body.removeChild(notificacion);
-                }, 300);
-            }, 3000);
-        }
     });
 </script>
 

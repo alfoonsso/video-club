@@ -5,10 +5,16 @@ require_once 'includes/header.php';
 $id = filter_var($_GET['id'] ?? 0, FILTER_VALIDATE_INT);
 $errores = [];
 $comentario = '';
-$puntuacion = 5;
+$puntuacion = 0;
 $ya_valorado = false;
 $valoracion_promedio = 0;
 $num_valoraciones = 0;
+
+// Configuración de paginación para valoraciones
+$pagina_actual_valoraciones = isset($_GET['pagina_valoraciones']) ? (int)$_GET['pagina_valoraciones'] : 1;
+$valoraciones_por_pagina = 1;
+$offset_valoraciones = ($pagina_actual_valoraciones - 1) * $valoraciones_por_pagina;
+$total_paginas_valoraciones = 0; // Inicializar
 
 // Validar el ID
 if (!$id) {
@@ -47,10 +53,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && estaAutenticado()) {
     ]);
     
     // Validaciones
-    if (empty($comentario)) {
-        $errores[] = 'El comentario es obligatorio';
-    }
-    
     if (!$puntuacion) {
         $errores[] = 'La puntuación es obligatoria';
         $puntuacion = 5;
@@ -86,9 +88,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && estaAutenticado()) {
             
             // Limpiar variables de formulario
             $comentario = '';
-            $puntuacion = 5;
+            $puntuacion = 0;
             
-            // Recargar la página para mostrar la nueva valoración
             redirigir("pelicula.php?id=$id");
         } else {
             $errores[] = 'Error al guardar la valoración: ' . $conexion->error;
@@ -96,16 +97,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && estaAutenticado()) {
     }
 }
 
-// Obtener valoraciones de la película
-$query = "SELECT v.*, u.nombre as nombre 
-          FROM valoraciones v 
-          JOIN usuarios u ON v.usuario_id = u.id 
-          WHERE v.pelicula_id = ? 
-          ORDER BY v.fecha DESC";
-$stmt = $conexion->prepare($query);
-$stmt->bind_param('i', $id);
-$stmt->execute();
-$resultado_valoraciones = $stmt->get_result();
+// Calcular el total de páginas para las valoraciones
+$query_total_valoraciones = "SELECT COUNT(*) as total FROM valoraciones WHERE pelicula_id = ?";
+$stmt_total_valoraciones = $conexion->prepare($query_total_valoraciones);
+$stmt_total_valoraciones->bind_param('i', $id);
+$stmt_total_valoraciones->execute();
+$resultado_total_valoraciones = $stmt_total_valoraciones->get_result()->fetch_assoc();
+$total_valoraciones_count = $resultado_total_valoraciones['total'] ?? 0;
+
+if ($valoraciones_por_pagina > 0) {
+    $total_paginas_valoraciones = ceil($total_valoraciones_count / $valoraciones_por_pagina);
+} else {
+    $total_paginas_valoraciones = 0;
+}
+
+
+$query_valoraciones = "SELECT v.*, u.nombre as nombre 
+                       FROM valoraciones v 
+                       JOIN usuarios u ON v.usuario_id = u.id 
+                       WHERE v.pelicula_id = ? 
+                       ORDER BY v.fecha DESC
+                       LIMIT ? OFFSET ?";
+$stmt_valoraciones = $conexion->prepare($query_valoraciones);
+$stmt_valoraciones->bind_param('iii', $id, $valoraciones_por_pagina, $offset_valoraciones);
+$stmt_valoraciones->execute();
+$resultado_valoraciones = $stmt_valoraciones->get_result();
 $valoraciones = [];
 
 if ($resultado_valoraciones && $resultado_valoraciones->num_rows > 0) {
@@ -250,7 +266,7 @@ $conexion->close();
                         
                         <div class="campo">
                             <label for="comentario">Comentario:</label>
-                            <textarea id="comentario" name="comentario" placeholder="Escribe tu opinión..."><?php echo $comentario; ?></textarea>
+                            <textarea id="comentario" name="comentario" placeholder="Escribe tu opinión..." required><?php echo $comentario; ?></textarea>
                         </div>
                         
                         <button type="submit" class="btn btn-primario">Enviar valoración</button>
@@ -299,117 +315,49 @@ $conexion->close();
             </div>
         <?php endif; ?>
         
-        <?php if(!empty($valoraciones)): ?>
-            <div class="valoraciones">
+        <div id="valoraciones-dinamicas-contenido">
+            <?php if(!empty($valoraciones)): ?>
+                <div class="valoraciones">
                 <h2>Opiniones de clientes</h2>
-                
-                <?php foreach($valoraciones as $v): ?>
-                    <div class="valoracion">
-                        <div class="valoracion-usuario">
-                            <h4><?php echo $v['nombre']; ?></h4>
-                            <div class="valoracion-estrellas">
-                                <?php for($i = 0; $i < 5; $i++): ?>
-                                    <?php if($i < $v['puntuacion']): ?>
-                                        <i class="fas fa-star"></i>
-                                    <?php else: ?>
-                                        <i class="far fa-star"></i>
-                                    <?php endif; ?>
-                                <?php endfor; ?>
+
+                    <?php foreach($valoraciones as $v): ?>
+                        <div class="valoracion">
+                            <div class="valoracion-usuario">
+                                <h4><?php echo htmlspecialchars($v['nombre']); ?></h4>
+                                <div class="valoracion-estrellas">
+                                    <?php for($i = 0; $i < 5; $i++): ?>
+                                        <?php if($i < $v['puntuacion']): ?>
+                                            <i class="fas fa-star"></i>
+                                        <?php else: ?>
+                                            <i class="far fa-star"></i>
+                                        <?php endif; ?>
+                                    <?php endfor; ?>
+                                </div>
                             </div>
+                            <p class="valoracion-fecha"><?php echo formatearFecha($v['fecha']); ?></p>
+                            <p class="valoracion-comentario"><?php echo htmlspecialchars($v['comentario']); ?></p>
                         </div>
-                        <p class="valoracion-fecha"><?php echo formatearFecha($v['fecha']); ?></p>
-                        <p class="valoracion-comentario"><?php echo $v['comentario']; ?></p>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
+                    <?php endforeach; ?>
+
+                    <?php if ($total_paginas_valoraciones > 1): ?>
+                        <?php 
+                        $params_valoraciones = ['id' => $pelicula['id']];
+                        echo generarPaginacion($pagina_actual_valoraciones, $total_paginas_valoraciones, $params_valoraciones, 'pelicula.php', 'pagina_valoraciones'); 
+                        ?>
+                    <?php endif; ?>
+                </div>
+            <?php else: ?>
+                <div class="valoraciones">
+                    <h2>Opiniones de clientes</h2>
+                    <?php if (estaAutenticado()): ?>
+                        <p>Sé el primero en valorar esta película.</p>
+                    <?php else: ?>
+                        <p>No hay valoraciones para esta película todavía. <a href="login.php?redir=pelicula.php?id=<?php echo $pelicula['id']; ?>">Inicia sesión</a> para valorar.</p>
+                    <?php endif; ?>
+                </div>
+            <?php endif; ?>
+        </div>
     </div>
 </section>
-
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Añadir al carrito con cantidad seleccionada
-        const botonAñadir = document.querySelector('.añadir-carrito');
-        
-        if (botonAñadir) {
-            botonAñadir.addEventListener('click', function() {
-                const peliculaId = this.getAttribute('data-id');
-                const cantidad = 1;
-                
-                // Realizar petición AJAX para añadir la película al carrito
-                const formData = new FormData();
-                formData.append('pelicula_id', peliculaId);
-                formData.append('cantidad', cantidad);
-                
-                fetch('controllers/carrito.php?accion=agregar', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(response => response.json())
-                .then(data => {
-                    if (data.exito) {
-                        // Actualizar contador del carrito si existe
-                        const contadorCarrito = document.querySelector('.contador-carrito');
-                        if (contadorCarrito) {
-                            contadorCarrito.textContent = data.total_items;
-                        }
-                    } else {
-                        mostrarNotificacion(data.mensaje, 'error');
-                    }
-                })
-                .catch(error => {
-                    mostrarNotificacion('Error al añadir la película al carrito', 'error');
-                    console.error('Error:', error);
-                });
-            });
-        }
-
-         // Elementos para editar valoración
-        const btnEditarValoracion = document.getElementById('btn-editar-valoracion');
-        const btnCancelarEdicion = document.getElementById('btn-cancelar-edicion');
-        const valoracionExistente = document.getElementById('valoracion-existente');
-        const formEditarValoracion = document.getElementById('form-editar-valoracion');
-        
-        // Mostrar formulario de edición al hacer clic en el botón editar
-        if (btnEditarValoracion) {
-            btnEditarValoracion.addEventListener('click', function() {
-                valoracionExistente.style.display = 'none';
-                formEditarValoracion.style.display = 'block';
-            });
-        }
-        
-        // Ocultar formulario de edición al hacer clic en cancelar
-        if (btnCancelarEdicion) {
-            btnCancelarEdicion.addEventListener('click', function() {
-                formEditarValoracion.style.display = 'none';
-                valoracionExistente.style.display = 'block';
-            });
-        }
-        
-        // Función para mostrar notificaciones
-        function mostrarNotificacion(mensaje, tipo = 'info') {
-            // Crear elemento de notificación
-            const notificacion = document.createElement('div');
-            notificacion.className = `notificacion ${tipo}`;
-            notificacion.textContent = mensaje;
-            
-            // Añadir al DOM
-            document.body.appendChild(notificacion);
-            
-            // Mostrar con animación
-            setTimeout(() => {
-                notificacion.classList.add('mostrar');
-            }, 10);
-            
-            // Ocultar después de 3 segundos
-            setTimeout(() => {
-                notificacion.classList.remove('mostrar');
-                setTimeout(() => {
-                    notificacion.remove();
-                }, 300);
-            }, 3000);
-        }
-    });
-</script>
-
+<script src="assets/js/pelicula.js"></script>
 <?php require_once 'includes/footer.php'; ?> 

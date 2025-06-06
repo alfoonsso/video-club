@@ -165,23 +165,7 @@ require_once 'includes/header.php';
                         
                         <!-- Paginación -->
                         <?php if ($total_paginas_pedidos > 1): ?>
-                            <div class="paginacion">
-                                <?php if ($pagina_actual_pedidos > 1): ?>
-                                    <a href="mi-cuenta.php?pagina_pedidos=1" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
-                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $pagina_actual_pedidos - 1; ?>" class="btn-pagina"><i class="fas fa-angle-left"></i></a>
-                                <?php endif; ?>
-                                
-                                <?php for ($i = max(1, $pagina_actual_pedidos - 2); $i <= min($total_paginas_pedidos, $pagina_actual_pedidos + 2); $i++): ?>
-                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $i; ?>" class="btn-pagina <?php echo $i === $pagina_actual_pedidos ? 'activa' : ''; ?>">
-                                        <?php echo $i; ?>
-                                    </a>
-                                <?php endfor; ?>
-                                
-                                <?php if ($pagina_actual_pedidos < $total_paginas_pedidos): ?>
-                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $pagina_actual_pedidos + 1; ?>" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
-                                    <a href="mi-cuenta.php?pagina_pedidos=<?php echo $total_paginas_pedidos; ?>" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>
-                                <?php endif; ?>
-                            </div>
+                            <?php echo generarPaginacion($pagina_actual_pedidos, $total_paginas_pedidos, [], 'mi-cuenta.php', 'pagina_pedidos'); ?>
                         <?php endif;?>
                     <?php endif;?>
                 </div>
@@ -217,23 +201,7 @@ require_once 'includes/header.php';
                         </div>
                         <!-- Paginación para valoraciones -->
                         <?php if ($total_paginas_valoraciones > 1): ?>
-                            <div class="paginacion">
-                                <?php if ($pagina_actual_valoraciones > 1): ?>
-                                    <a href="mi-cuenta.php?pagina_valoraciones=1" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
-                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $pagina_actual_valoraciones - 1; ?>" class="btn-pagina"><i class="fas fa-angle-left"></i></a>
-                                <?php endif; ?>
-                                
-                                <?php for ($i = max(1, $pagina_actual_valoraciones - 2); $i <= min($total_paginas_valoraciones, $pagina_actual_valoraciones + 2); $i++): ?>
-                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $i; ?>" class="btn-pagina <?php echo $i === $pagina_actual_valoraciones ? 'activa' : ''; ?>">
-                                        <?php echo $i; ?>
-                                    </a>
-                                <?php endfor; ?>
-                                
-                                <?php if ($pagina_actual_valoraciones < $total_paginas_valoraciones): ?>
-                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $pagina_actual_valoraciones + 1; ?>" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
-                                    <a href="mi-cuenta.php?pagina_valoraciones=<?php echo $total_paginas_valoraciones; ?>" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>
-                                <?php endif; ?>
-                            </div>
+                            <?php echo generarPaginacion($pagina_actual_valoraciones, $total_paginas_valoraciones, [], 'mi-cuenta.php', 'pagina_valoraciones'); ?>
                         <?php endif; ?>
                     <?php else: ?>
                         <div class="mensaje-vacio">
@@ -249,4 +217,4 @@ require_once 'includes/header.php';
 </section>
 
 <?php require_once 'includes/footer.php'; ?> 
-<script src="assets/js/modules/mi-cuenta.js"></script>
+<script src="assets/js/mi-cuenta.js"></script>

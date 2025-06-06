@@ -14,7 +14,7 @@ require_once 'includes/header.php';
                     <i class="fa-solid fa-location-dot"></i>
                     <div>
                         <h3>Dirección</h3>
-                        <p>Calle Principal 123<br>28001 Madrid, España</p>
+                        <p>Calle Resurrección 23<br>Cáceres, España</p>
                     </div>
                 </div>
                 
@@ -22,7 +22,7 @@ require_once 'includes/header.php';
                     <i class="fa-solid fa-phone"></i>
                     <div>
                         <h3>Teléfono</h3>
-                        <p>900 123 456</p>
+                        <p>+34 600 000 000</p>
                         <p class="texto-small">Lunes a Viernes, 9:00-18:00</p>
                     </div>
                 </div>
@@ -31,7 +31,7 @@ require_once 'includes/header.php';
                     <i class="fa-solid fa-envelope"></i>
                     <div>
                         <h3>Email</h3>
-                        <p><a href="mailto:info@videocluboclub.com">info@videocluboclub.com</a></p>
+                        <p>info@videoclub.com</p>
                     </div>
                 </div>
                 

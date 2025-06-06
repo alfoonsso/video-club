@@ -2,11 +2,6 @@
     padding: 5rem 0;
 }
 
-.titulo-pagina {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
 .checkout-contenido {
     display: grid;
     grid-template-columns: 1fr;

@@ -1,9 +1,9 @@
 /* Variables CSS */
 :root {
-    /* Colores - Esquema minimalista */
+    /* Colores */
     --primario: #2D3142;         /* Azul oscuro */
     --secundario: #4F5D75;       /* Azul grisáceo */
-    --acento: #EF8354;           /* Naranja / Coral */
+    --acento: #EF8354;           /* Naranja */
     --fondo: #F7F9FB;            /* Blanco grisáceo */
     --blanco: #FFFFFF;
     --texto: #333333;
@@ -21,6 +21,7 @@
     /* Tamaños */
     --espaciado: 1rem;
     --border-radius: 4px;
+    --header-height: 6rem;
 }
 
 /* Globales */

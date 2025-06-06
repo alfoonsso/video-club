@@ -1,24 +1,5 @@
 <?php
-// Obtener estadísticas para el dashboard
-
-// Total de películas
-$query = "SELECT COUNT(*) as total FROM peliculas";
-$total_peliculas = $conexion->query($query)->fetch_assoc()['total'];
-
-// Total de usuarios
-$query = "SELECT COUNT(*) as total FROM usuarios";
-$total_usuarios = $conexion->query($query)->fetch_assoc()['total'];
-
-// Total de pedidos
-$query = "SELECT COUNT(*) as total FROM pedidos";
-$total_pedidos = $conexion->query($query)->fetch_assoc()['total'];
-
-// Total de ventas (suma del total de todos los pedidos)
-$query = "SELECT SUM(total) as total FROM pedidos";
-$resultado = $conexion->query($query);
-$total_ventas = $resultado->fetch_assoc()['total'] ?? 0;
-
-// Pedidos recientes (mostrar los últimos 5)
+// Pedidos recientes
 $limite_pedidos_recientes = 5;
 $query_pedidos_recientes = "SELECT p.*, u.nombre as usuario_nombre 
                             FROM pedidos p 
@@ -37,7 +18,7 @@ if ($resultado_pr && $resultado_pr->num_rows > 0) {
     }
 }
 
-// Películas con poco stock (mostrar las 5 con menos stock, umbral < 5)
+// Películas con poco stock
 $limite_poco_stock = 5;
 $query_poco_stock = "SELECT id, titulo, director, año, stock FROM peliculas WHERE stock < 5 ORDER BY stock ASC LIMIT ?";
 $stmt_poco_stock = $conexion->prepare($query_poco_stock);

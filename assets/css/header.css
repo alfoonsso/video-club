@@ -256,7 +256,7 @@ body {
 }
 
 .btn-registro:hover {
-    background-color: #e67345;
+    background-color: var(--acento);
     color: var(--blanco);
 }
 

@@ -28,9 +28,6 @@ switch ($accion) {
     case 'agregar':
         agregarValoracion($conexion, $usuario_id);
         break;
-    case 'eliminar':
-        eliminarValoracion($conexion);
-        break;
     default:
         echo json_encode([
             'exito' => false, 
@@ -111,8 +108,7 @@ function agregarValoracion($conexion, $usuario_id) {
                     'usuario_nombre' => $usuario['nombre'],
                     'puntuacion' => $datos['puntuacion'],
                     'comentario' => $datos['comentario'],
-                    'fecha' => date('Y-m-d H:i:s'),
-                    'puede_eliminar' => esAdmin()
+                    'fecha' => date('Y-m-d H:i:s')
                 ]
             ]);
         } else {
@@ -122,47 +118,6 @@ function agregarValoracion($conexion, $usuario_id) {
         echo json_encode([
             'exito' => false,
             'mensaje' => $e->getMessage()
-        ]);
-    }
-}
-
-function eliminarValoracion($conexion) {
-    // Verificar si el usuario es administrador
-    if (!esAdmin()) {
-        echo json_encode([
-            'exito' => false, 
-            'mensaje' => 'No tiene permisos para realizar esta acción'
-        ]);
-        return;
-    }
-    
-    // Obtener ID de la valoración
-    $valoracion_id = filter_var($_POST['valoracion_id'] ?? 0, FILTER_VALIDATE_INT);
-    
-    // Validar datos
-    if (!$valoracion_id) {
-        echo json_encode([
-            'exito' => false, 
-            'mensaje' => 'ID de valoración no válido'
-        ]);
-        return;
-    }
-    
-    // Eliminar valoración
-    $query = "DELETE FROM valoraciones WHERE id = ?";
-    $stmt = $conexion->prepare($query);
-    $stmt->bind_param('i', $valoracion_id);
-    
-    // Ejecutar la consulta
-    if ($stmt->execute()) {
-        echo json_encode([
-            'exito' => true, 
-            'mensaje' => 'Valoración eliminada correctamente'
-        ]);
-    } else {
-        echo json_encode([
-            'exito' => false, 
-            'mensaje' => 'Error al eliminar la valoración: ' . $conexion->error
         ]);
     }
 }

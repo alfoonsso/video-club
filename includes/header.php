@@ -12,7 +12,7 @@ $vista_actual = obtenerVistaActual();
 if (estaAutenticado()) {
     $actualizar_carrito = false;
     
-    // Actualizar contador si no existe en sesión o si venimos de una acción que modifica el carrito
+    // Actualizar contador si no existe en sesión o si viene de una acción que modifica el carrito
     if (!isset($_SESSION['total_carrito']) || 
         isset($_GET['carrito_actualizado']) || 
         strpos($_SERVER['PHP_SELF'], 'carrito.php') !== false ||
@@ -52,18 +52,11 @@ if (estaAutenticado()) {
     <link rel="stylesheet" href="assets/css/footer.css">
     <link rel="stylesheet" href="assets/css/cookies.css">
     <link rel="stylesheet" href="assets/css/views/<?php echo $vista_actual; ?>.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <script src="assets/js/scripts.js" defer></script>
-    <?php if (in_array($vista_actual, ['carrito', 'checkout'])): ?>
-    <script src="assets/js/modules/carrito.js" defer></script>
-    <?php endif; ?>
-    <?php if ($vista_actual === 'pelicula'): ?>
-    <script src="assets/js/modules/valoraciones.js" defer></script>
-    <?php endif; ?>
-    <script src="assets/js/modules/cookies.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> <!-- Librería para iconos -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"> <!-- Librería de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <!-- Librería de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet"> <!-- Librería de Google Fonts -->
+    <script src="assets/js/cookies.js" defer></script>
 
     <!-- Token CSRF para formularios -->
     <?php if (!isset($_SESSION['csrf_token'])): ?>
@@ -116,8 +109,8 @@ if (estaAutenticado()) {
                                     $conexion_header_for_icon->close();
                                 }
 
-                                // Mostrar contador solo si hay items en el carrito
-                                if ($total_items_for_icon > 0):
+                                // Mostrar contador aunque no haya items
+                                if ($total_items_for_icon > -1):
                                 ?>
                                     <span class="contador-carrito"><?php echo $total_items_for_icon;?></span>
                                 <?php endif; ?>

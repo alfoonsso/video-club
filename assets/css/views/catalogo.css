@@ -1,7 +1,3 @@
-.titulo-pagina {
-    margin-bottom: 3rem;
-}
-
 .filtros {
     margin-bottom: 4rem;
 }
@@ -29,25 +25,6 @@
     .filtro-grid {
         grid-template-columns: repeat(4, 1fr);
     }
-}
-
-.campo {
-    display: flex;
-    flex-direction: column;
-}
-
-.campo label {
-    margin-bottom: 0.8rem;
-    font-weight: 500;
-}
-
-.campo input,
-.campo select {
-    padding: 1rem;
-    border: 1px solid #ddd;
-    border-radius: var(--border-radius);
-    font-size: 1.6rem;
-    height: 4.5rem;
 }
 
 .botones-filtro {
@@ -117,34 +94,4 @@
 .mensaje-vacio p {
     margin-bottom: 1.5rem;
     font-size: 1.8rem;
-}
-
-.paginacion {
-    display: flex;
-    justify-content: center;
-    margin-top: 2rem;
-    gap: 0.5rem;
-}
-
-.btn-pagina {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 3rem;
-    height: 3rem;
-    background-color: var(--gris-claro);
-    color: var(--texto);
-    border-radius: var(--border-radius);
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.btn-pagina.activa {
-    background-color: var(--primario);
-    color: var(--blanco);
-}
-
-.btn-pagina:hover {
-    background-color: var(--primario-claro);
-    color: var(--blanco);
 }

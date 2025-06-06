@@ -8,7 +8,6 @@
 /config/api_keys.php
 stripe_config.php
 *stripe*.php
-# Si tienes un archivo específico con las claves de Stripe, añádelo aquí
 
 # Archivos de sistema
 .DS_Store

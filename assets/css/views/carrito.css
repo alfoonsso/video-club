@@ -3,11 +3,6 @@
     height: 75vh; /* Para que haya scroll por defecto */
 }
 
-.titulo-pagina { 
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
 .carrito-contenido {
     display: grid;
     grid-template-columns: 1fr;

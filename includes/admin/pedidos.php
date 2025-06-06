@@ -154,23 +154,10 @@ if (isset($_GET['ver_detalles'])) {
     
     <!-- Paginación -->
     <?php if ($total_paginas > 1): ?>
-        <div class="paginacion">
-            <?php if ($pagina_actual > 1): ?>
-                <a href="admin.php?accion=pedidos&pagina=1" class="btn-pagina"><i class="fas fa-angle-double-left"></i></a>
-                <a href="admin.php?accion=pedidos&pagina=<?php echo $pagina_actual - 1; ?>" class="btn-pagina"><i class="fas fa-angle-left"></i></a>
-            <?php endif; ?>
-            
-            <?php for ($i = max(1, $pagina_actual - 2); $i <= min($total_paginas, $pagina_actual + 2); $i++): ?>
-                <a href="admin.php?accion=pedidos&pagina=<?php echo $i; ?>" class="btn-pagina <?php echo $i === $pagina_actual ? 'activa' : ''; ?>">
-                    <?php echo $i; ?>
-                </a>
-            <?php endfor; ?>
-            
-            <?php if ($pagina_actual < $total_paginas): ?>
-                <a href="admin.php?accion=pedidos&pagina=<?php echo $pagina_actual + 1; ?>" class="btn-pagina"><i class="fas fa-angle-right"></i></a>
-                <a href="admin.php?accion=pedidos&pagina=<?php echo $total_paginas; ?>" class="btn-pagina"><i class="fas fa-angle-double-right"></i></a>
-            <?php endif; ?>
-        </div>
+        <?php 
+        $params_paginacion = ['accion' => 'pedidos'];
+        echo generarPaginacion($pagina_actual, $total_paginas, $params_paginacion, 'admin.php', 'pagina'); 
+        ?>
     <?php endif; ?>
 <?php else: ?>
     <p>No hay pedidos registrados</p>

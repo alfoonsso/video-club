@@ -2,11 +2,6 @@
     padding: 5rem 0;
 }
 
-.titulo-pagina {
-    text-align: center;
-    margin-bottom: 3rem;
-}
-
 .pedido {
     background-color: var(--blanco);
     border-radius: 1rem;

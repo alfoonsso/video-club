@@ -144,18 +144,6 @@ $conexion->close();
     </div>
 </section>
 
-<?php if(!estaAutenticado()): ?>
-<section class="cta">
-    <div class="contenedor">
-        <div class="cta-contenido">
-            <h2>¿Listo para comenzar tu colección?</h2>
-            <p>Regístrate ahora y disfruta de ofertas exclusivas.</p>
-            <a href="registro.php" class="btn btn-cta">Crear cuenta</a>
-        </div>
-    </div>
-</section>
-<?php endif; ?>
-
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Añadir películas al carrito
@@ -166,14 +154,14 @@ $conexion->close();
                 e.preventDefault();
                 const peliculaId = this.getAttribute('data-id');
                 
-                console.log('Añadir película ID: ' + peliculaId);
+                // Create FormData object
+                const formData = new FormData();
+                formData.append('pelicula_id', peliculaId);
+                formData.append('cantidad', 1);
                 
                 fetch('controllers/carrito.php?accion=agregar', {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: 'pelicula_id=' + peliculaId + '&cantidad=1'
+                    body: formData
                 })
                 .then(response => response.json())
                 .then(data => {
@@ -182,14 +170,10 @@ $conexion->close();
                         if (contadorCarrito) {
                             contadorCarrito.textContent = data.total_items;
                         }
-
-                        // Recargar la página para mostrar la notificación
-                        location.reload();
                     }
                 })
                 .catch(error => {
                     console.error('Error:', error);
-                    location.reload();
                 });
             });
         });

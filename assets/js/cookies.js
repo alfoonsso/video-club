@@ -36,7 +36,7 @@ function mostrarAvisoCookies() {
 
 function aceptarCookies() {
     // Guardar la preferencia en una cookie
-    setCookie('cookies-aceptadas', 'true', 365);
+    setCookie('cookies-aceptadas', 'true', 365); // 365 es el número de días que la cookie estará activa
     
     // Ocultar el aviso
     const avisoCookies = document.querySelector('.aviso-cookies');
