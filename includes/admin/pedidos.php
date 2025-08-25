@@ -73,7 +73,7 @@ if (isset($_GET['ver_detalles'])) {
 } else {
     // Configuración de paginación
     $pagina_actual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
-    $resultados_por_pagina = 10;
+    $resultados_por_pagina = 5;
     $offset = ($pagina_actual - 1) * $resultados_por_pagina;
 
     // Contar total de pedidos para la paginación

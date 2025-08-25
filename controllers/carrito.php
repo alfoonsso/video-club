@@ -234,6 +234,7 @@ function eliminarDelCarrito($conexion, $usuario_id) {
         
         echo json_encode([
             'exito' => true, 
+            'mensaje' => 'Producto eliminado del carrito',
             'total_items' => $total_items,
             'total' => formatearPrecio($total)
         ]);

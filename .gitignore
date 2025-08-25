@@ -2,6 +2,10 @@
 /config/database.php
 /config/stripe.php
 .env
+config.json
+secrets.json
+database.config.js
+api_keys.js
 
 # Claves de API y credenciales de servicios
 /config/stripe_keys.php
@@ -82,4 +86,14 @@ sess_*
 *.zip
 
 # Documentación privada
-/docs/private/ 
+/docs/private/
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
