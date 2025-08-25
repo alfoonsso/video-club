@@ -1,5 +1,9 @@
 # VideoClub
 
+## Ver app desplegada
+
+https://videoclub.ct.ws
+
 ## Configuración del Entorno
 
 ### Requisitos Previos
